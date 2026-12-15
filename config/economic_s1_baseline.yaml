@@ -1,0 +1,15 @@
+scenario_name: economic_s1_baseline
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45   # matches Public Health case-study constants
+  recovery_rate: 0.04       # baseline restructuring rate, pre-subsidy
+  quadrant_size: 5
+population:
+  n_agents: 150
+  n_seed_distressed: 5
+  seed: 42
+run:
+  n_ticks: 150
+  aggregate_interval: 10
+policy_schedule: {}   # no intervention — natural contagion course

@@ -1,0 +1,4 @@
+# Keep LF line endings on every platform so the SHA-256 hashes in PROVENANCE.md
+# hold on Windows checkouts too.
+* text=auto eol=lf
+*.png binary

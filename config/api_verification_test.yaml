@@ -1,0 +1,15 @@
+scenario_name: api_verification_test
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45
+  recovery_rate: 0.04
+  quadrant_size: 5
+population:
+  n_agents: 150
+  n_seed_infected: 5
+  seed: 42
+run:
+  n_ticks: 400
+  aggregate_interval: 5
+policy_schedule: {}

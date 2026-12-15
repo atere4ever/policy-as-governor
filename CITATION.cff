@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Policy-as-Governor: code accompanying CW2026 paper 4484"
+type: software
+authors:
+  - family-names: Atere
+    given-names: Oluwashina
+    affiliation: University of Bradford
+  - family-names: Eldabi
+    given-names: Tillal
+    affiliation: University of Bradford
+  - family-names: Mehmood
+    given-names: Irfan
+    affiliation: University of Bradford
+license: MIT
+repository-code: "https://github.com/atere4ever/policy-as-governor"
+url: "https://github.com/atere4ever/policy-as-governor"
+preferred-citation:
+  type: conference-paper
+  title: "Policy-as-Governor: A Runtime Governance Architecture for Interactive Policy Experimentation in Multi-Agent Cyberworlds"
+  authors:
+    - family-names: Atere
+      given-names: Oluwashina
+    - family-names: Eldabi
+      given-names: Tillal
+    - family-names: Mehmood
+      given-names: Irfan
+  collection-title: "2026 International Conference on Cyberworlds (CW2026)"
+  year: 2026
+  notes: "Paper 4484. Add the DOI and URL here when the proceedings are published."

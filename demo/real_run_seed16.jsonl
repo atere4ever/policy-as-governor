@@ -1,0 +1,301 @@
+{"type": "truth", "tick": 0, "S": 145, "I": 4, "R": 1, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 0, "S": 145, "I": 4, "R": 1}, "policy": {"tick": 0, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 0}
+{"type": "truth", "tick": 1, "S": 144, "I": 5, "R": 1, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 0, "S": 145, "I": 4, "R": 1}, "policy": {"tick": 1, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 1}
+{"type": "truth", "tick": 2, "S": 144, "I": 5, "R": 1, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 0, "S": 145, "I": 4, "R": 1}, "policy": {"tick": 2, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 2}
+{"type": "truth", "tick": 3, "S": 143, "I": 5, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 0, "S": 145, "I": 4, "R": 1}, "policy": {"tick": 3, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 3}
+{"type": "truth", "tick": 4, "S": 142, "I": 6, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 0, "S": 145, "I": 4, "R": 1}, "policy": {"tick": 4, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 4}
+{"type": "truth", "tick": 5, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 5, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 5, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 5}
+{"type": "truth", "tick": 6, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 5, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 6, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 6}
+{"type": "truth", "tick": 7, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 5, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 7, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 7}
+{"type": "truth", "tick": 8, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 5, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 8, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 8}
+{"type": "truth", "tick": 9, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 5, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 9, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 9}
+{"type": "truth", "tick": 10, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 10, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 10, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 10}
+{"type": "truth", "tick": 11, "S": 141, "I": 7, "R": 2, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 10, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 11, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 11}
+{"type": "truth", "tick": 12, "S": 140, "I": 7, "R": 3, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 10, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 12, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 12}
+{"type": "truth", "tick": 13, "S": 140, "I": 7, "R": 3, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 10, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 13, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 13}
+{"type": "truth", "tick": 14, "S": 140, "I": 7, "R": 3, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 10, "S": 141, "I": 7, "R": 2}, "policy": {"tick": 14, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 14}
+{"type": "truth", "tick": 15, "S": 139, "I": 8, "R": 3, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 15, "S": 139, "I": 8, "R": 3}, "policy": {"tick": 15, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 15}
+{"type": "truth", "tick": 16, "S": 138, "I": 9, "R": 3, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 15, "S": 139, "I": 8, "R": 3}, "policy": {"tick": 16, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 16}
+{"type": "truth", "tick": 17, "S": 137, "I": 9, "R": 4, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 15, "S": 139, "I": 8, "R": 3}, "policy": {"tick": 17, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 17}
+{"type": "truth", "tick": 18, "S": 137, "I": 8, "R": 5, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 15, "S": 139, "I": 8, "R": 3}, "policy": {"tick": 18, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 18}
+{"type": "truth", "tick": 19, "S": 136, "I": 9, "R": 5, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 15, "S": 139, "I": 8, "R": 3}, "policy": {"tick": 19, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 19}
+{"type": "truth", "tick": 20, "S": 136, "I": 9, "R": 5, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 20, "S": 136, "I": 9, "R": 5}, "policy": {"tick": 20, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 20}
+{"type": "truth", "tick": 21, "S": 136, "I": 9, "R": 5, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 20, "S": 136, "I": 9, "R": 5}, "policy": {"tick": 21, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 21}
+{"type": "truth", "tick": 22, "S": 135, "I": 10, "R": 5, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 20, "S": 136, "I": 9, "R": 5}, "policy": {"tick": 22, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 22}
+{"type": "truth", "tick": 23, "S": 135, "I": 9, "R": 6, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 20, "S": 136, "I": 9, "R": 5}, "policy": {"tick": 23, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 23}
+{"type": "truth", "tick": 24, "S": 135, "I": 9, "R": 6, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 20, "S": 136, "I": 9, "R": 5}, "policy": {"tick": 24, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 24}
+{"type": "truth", "tick": 25, "S": 134, "I": 10, "R": 6, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 25, "S": 134, "I": 10, "R": 6}, "policy": {"tick": 25, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 25}
+{"type": "truth", "tick": 26, "S": 134, "I": 10, "R": 6, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 25, "S": 134, "I": 10, "R": 6}, "policy": {"tick": 26, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 26}
+{"type": "truth", "tick": 27, "S": 134, "I": 10, "R": 6, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 25, "S": 134, "I": 10, "R": 6}, "policy": {"tick": 27, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 27}
+{"type": "truth", "tick": 28, "S": 133, "I": 10, "R": 7, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 25, "S": 134, "I": 10, "R": 6}, "policy": {"tick": 28, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 28}
+{"type": "truth", "tick": 29, "S": 132, "I": 11, "R": 7, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 25, "S": 134, "I": 10, "R": 6}, "policy": {"tick": 29, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 29}
+{"type": "truth", "tick": 30, "S": 128, "I": 15, "R": 7, "campaign_intensity": 0.0}
+{"type": "status", "kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}, "policy": {"tick": 30, "campaign_intensity": 0.0, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 30}
+{"type": "override_post", "request": {"campaign_intensity": 0.8}, "response": {"status": "success", "message": "Override applied: {'campaign_intensity': 0.8}", "tick": 30}, "saw_kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}}
+{"type": "truth", "tick": 31, "S": 128, "I": 12, "R": 10, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}, "policy": {"tick": 31, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 31}
+{"type": "truth", "tick": 32, "S": 127, "I": 11, "R": 12, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}, "policy": {"tick": 32, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 32}
+{"type": "truth", "tick": 33, "S": 127, "I": 10, "R": 13, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}, "policy": {"tick": 33, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 33}
+{"type": "truth", "tick": 34, "S": 126, "I": 11, "R": 13, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 30, "S": 128, "I": 15, "R": 7}, "policy": {"tick": 34, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 34}
+{"type": "truth", "tick": 35, "S": 125, "I": 12, "R": 13, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 35, "S": 125, "I": 12, "R": 13}, "policy": {"tick": 35, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 35}
+{"type": "truth", "tick": 36, "S": 124, "I": 12, "R": 14, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 35, "S": 125, "I": 12, "R": 13}, "policy": {"tick": 36, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 36}
+{"type": "truth", "tick": 37, "S": 123, "I": 12, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 35, "S": 125, "I": 12, "R": 13}, "policy": {"tick": 37, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 37}
+{"type": "truth", "tick": 38, "S": 123, "I": 12, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 35, "S": 125, "I": 12, "R": 13}, "policy": {"tick": 38, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 38}
+{"type": "truth", "tick": 39, "S": 123, "I": 12, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 35, "S": 125, "I": 12, "R": 13}, "policy": {"tick": 39, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 39}
+{"type": "truth", "tick": 40, "S": 123, "I": 12, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 40, "S": 123, "I": 12, "R": 15}, "policy": {"tick": 40, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 40}
+{"type": "truth", "tick": 41, "S": 123, "I": 12, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 40, "S": 123, "I": 12, "R": 15}, "policy": {"tick": 41, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 41}
+{"type": "truth", "tick": 42, "S": 122, "I": 13, "R": 15, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 40, "S": 123, "I": 12, "R": 15}, "policy": {"tick": 42, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 42}
+{"type": "truth", "tick": 43, "S": 122, "I": 12, "R": 16, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 40, "S": 123, "I": 12, "R": 15}, "policy": {"tick": 43, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 43}
+{"type": "truth", "tick": 44, "S": 120, "I": 14, "R": 16, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 40, "S": 123, "I": 12, "R": 15}, "policy": {"tick": 44, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 44}
+{"type": "truth", "tick": 45, "S": 119, "I": 15, "R": 16, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 45, "S": 119, "I": 15, "R": 16}, "policy": {"tick": 45, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 45}
+{"type": "truth", "tick": 46, "S": 117, "I": 15, "R": 18, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 45, "S": 119, "I": 15, "R": 16}, "policy": {"tick": 46, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 46}
+{"type": "truth", "tick": 47, "S": 117, "I": 15, "R": 18, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 45, "S": 119, "I": 15, "R": 16}, "policy": {"tick": 47, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 47}
+{"type": "truth", "tick": 48, "S": 117, "I": 14, "R": 19, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 45, "S": 119, "I": 15, "R": 16}, "policy": {"tick": 48, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 48}
+{"type": "truth", "tick": 49, "S": 117, "I": 12, "R": 21, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 45, "S": 119, "I": 15, "R": 16}, "policy": {"tick": 49, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 49}
+{"type": "truth", "tick": 50, "S": 117, "I": 12, "R": 21, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 50, "S": 117, "I": 12, "R": 21}, "policy": {"tick": 50, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 50}
+{"type": "truth", "tick": 51, "S": 117, "I": 11, "R": 22, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 50, "S": 117, "I": 12, "R": 21}, "policy": {"tick": 51, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 51}
+{"type": "truth", "tick": 52, "S": 116, "I": 12, "R": 22, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 50, "S": 117, "I": 12, "R": 21}, "policy": {"tick": 52, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 52}
+{"type": "truth", "tick": 53, "S": 116, "I": 12, "R": 22, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 50, "S": 117, "I": 12, "R": 21}, "policy": {"tick": 53, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 53}
+{"type": "truth", "tick": 54, "S": 116, "I": 11, "R": 23, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 50, "S": 117, "I": 12, "R": 21}, "policy": {"tick": 54, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 54}
+{"type": "truth", "tick": 55, "S": 116, "I": 11, "R": 23, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 55, "S": 116, "I": 11, "R": 23}, "policy": {"tick": 55, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 55}
+{"type": "truth", "tick": 56, "S": 116, "I": 11, "R": 23, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 55, "S": 116, "I": 11, "R": 23}, "policy": {"tick": 56, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 56}
+{"type": "truth", "tick": 57, "S": 116, "I": 10, "R": 24, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 55, "S": 116, "I": 11, "R": 23}, "policy": {"tick": 57, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 57}
+{"type": "truth", "tick": 58, "S": 116, "I": 10, "R": 24, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 55, "S": 116, "I": 11, "R": 23}, "policy": {"tick": 58, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 58}
+{"type": "truth", "tick": 59, "S": 115, "I": 9, "R": 26, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 55, "S": 116, "I": 11, "R": 23}, "policy": {"tick": 59, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 59}
+{"type": "truth", "tick": 60, "S": 115, "I": 9, "R": 26, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 60, "S": 115, "I": 9, "R": 26}, "policy": {"tick": 60, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 60}
+{"type": "truth", "tick": 61, "S": 114, "I": 9, "R": 27, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 60, "S": 115, "I": 9, "R": 26}, "policy": {"tick": 61, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 61}
+{"type": "truth", "tick": 62, "S": 114, "I": 8, "R": 28, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 60, "S": 115, "I": 9, "R": 26}, "policy": {"tick": 62, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 62}
+{"type": "truth", "tick": 63, "S": 114, "I": 8, "R": 28, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 60, "S": 115, "I": 9, "R": 26}, "policy": {"tick": 63, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 63}
+{"type": "truth", "tick": 64, "S": 114, "I": 8, "R": 28, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 60, "S": 115, "I": 9, "R": 26}, "policy": {"tick": 64, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 64}
+{"type": "truth", "tick": 65, "S": 114, "I": 8, "R": 28, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 65, "S": 114, "I": 8, "R": 28}, "policy": {"tick": 65, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 65}
+{"type": "truth", "tick": 66, "S": 113, "I": 8, "R": 29, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 65, "S": 114, "I": 8, "R": 28}, "policy": {"tick": 66, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 66}
+{"type": "truth", "tick": 67, "S": 113, "I": 8, "R": 29, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 65, "S": 114, "I": 8, "R": 28}, "policy": {"tick": 67, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 67}
+{"type": "truth", "tick": 68, "S": 113, "I": 8, "R": 29, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 65, "S": 114, "I": 8, "R": 28}, "policy": {"tick": 68, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 68}
+{"type": "truth", "tick": 69, "S": 112, "I": 8, "R": 30, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 65, "S": 114, "I": 8, "R": 28}, "policy": {"tick": 69, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 69}
+{"type": "truth", "tick": 70, "S": 112, "I": 7, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 70, "S": 112, "I": 7, "R": 31}, "policy": {"tick": 70, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 70}
+{"type": "truth", "tick": 71, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 70, "S": 112, "I": 7, "R": 31}, "policy": {"tick": 71, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 71}
+{"type": "truth", "tick": 72, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 70, "S": 112, "I": 7, "R": 31}, "policy": {"tick": 72, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 72}
+{"type": "truth", "tick": 73, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 70, "S": 112, "I": 7, "R": 31}, "policy": {"tick": 73, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 73}
+{"type": "truth", "tick": 74, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 70, "S": 112, "I": 7, "R": 31}, "policy": {"tick": 74, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 74}
+{"type": "truth", "tick": 75, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 75, "S": 111, "I": 8, "R": 31}, "policy": {"tick": 75, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 75}
+{"type": "truth", "tick": 76, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 75, "S": 111, "I": 8, "R": 31}, "policy": {"tick": 76, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 76}
+{"type": "truth", "tick": 77, "S": 111, "I": 8, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 75, "S": 111, "I": 8, "R": 31}, "policy": {"tick": 77, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 77}
+{"type": "truth", "tick": 78, "S": 110, "I": 9, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 75, "S": 111, "I": 8, "R": 31}, "policy": {"tick": 78, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 78}
+{"type": "truth", "tick": 79, "S": 110, "I": 9, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 75, "S": 111, "I": 8, "R": 31}, "policy": {"tick": 79, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 79}
+{"type": "truth", "tick": 80, "S": 110, "I": 9, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 80, "S": 110, "I": 9, "R": 31}, "policy": {"tick": 80, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 80}
+{"type": "truth", "tick": 81, "S": 109, "I": 10, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 80, "S": 110, "I": 9, "R": 31}, "policy": {"tick": 81, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 81}
+{"type": "truth", "tick": 82, "S": 109, "I": 10, "R": 31, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 80, "S": 110, "I": 9, "R": 31}, "policy": {"tick": 82, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 82}
+{"type": "truth", "tick": 83, "S": 109, "I": 9, "R": 32, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 80, "S": 110, "I": 9, "R": 31}, "policy": {"tick": 83, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 83}
+{"type": "truth", "tick": 84, "S": 109, "I": 9, "R": 32, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 80, "S": 110, "I": 9, "R": 31}, "policy": {"tick": 84, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 84}
+{"type": "truth", "tick": 85, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 85, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 85, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 85}
+{"type": "truth", "tick": 86, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 85, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 86, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 86}
+{"type": "truth", "tick": 87, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 85, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 87, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 87}
+{"type": "truth", "tick": 88, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 85, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 88, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 88}
+{"type": "truth", "tick": 89, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 85, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 89, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 89}
+{"type": "truth", "tick": 90, "S": 108, "I": 8, "R": 34, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 90, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 90, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 90}
+{"type": "truth", "tick": 91, "S": 108, "I": 7, "R": 35, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 90, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 91, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 91}
+{"type": "truth", "tick": 92, "S": 108, "I": 5, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 90, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 92, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 92}
+{"type": "truth", "tick": 93, "S": 107, "I": 6, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 90, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 93, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 93}
+{"type": "truth", "tick": 94, "S": 106, "I": 7, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 90, "S": 108, "I": 8, "R": 34}, "policy": {"tick": 94, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 94}
+{"type": "truth", "tick": 95, "S": 103, "I": 10, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 95, "S": 103, "I": 10, "R": 37}, "policy": {"tick": 95, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 95}
+{"type": "truth", "tick": 96, "S": 103, "I": 10, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 95, "S": 103, "I": 10, "R": 37}, "policy": {"tick": 96, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 96}
+{"type": "truth", "tick": 97, "S": 102, "I": 11, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 95, "S": 103, "I": 10, "R": 37}, "policy": {"tick": 97, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 97}
+{"type": "truth", "tick": 98, "S": 101, "I": 12, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 95, "S": 103, "I": 10, "R": 37}, "policy": {"tick": 98, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 98}
+{"type": "truth", "tick": 99, "S": 100, "I": 13, "R": 37, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 95, "S": 103, "I": 10, "R": 37}, "policy": {"tick": 99, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 99}
+{"type": "truth", "tick": 100, "S": 99, "I": 12, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 100, "S": 99, "I": 12, "R": 39}, "policy": {"tick": 100, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 100}
+{"type": "truth", "tick": 101, "S": 99, "I": 12, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 100, "S": 99, "I": 12, "R": 39}, "policy": {"tick": 101, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 101}
+{"type": "truth", "tick": 102, "S": 99, "I": 12, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 100, "S": 99, "I": 12, "R": 39}, "policy": {"tick": 102, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 102}
+{"type": "truth", "tick": 103, "S": 99, "I": 12, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 100, "S": 99, "I": 12, "R": 39}, "policy": {"tick": 103, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 103}
+{"type": "truth", "tick": 104, "S": 98, "I": 13, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 100, "S": 99, "I": 12, "R": 39}, "policy": {"tick": 104, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 104}
+{"type": "truth", "tick": 105, "S": 97, "I": 14, "R": 39, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 105, "S": 97, "I": 14, "R": 39}, "policy": {"tick": 105, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 105}
+{"type": "truth", "tick": 106, "S": 97, "I": 12, "R": 41, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 105, "S": 97, "I": 14, "R": 39}, "policy": {"tick": 106, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 106}
+{"type": "truth", "tick": 107, "S": 97, "I": 12, "R": 41, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 105, "S": 97, "I": 14, "R": 39}, "policy": {"tick": 107, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 107}
+{"type": "truth", "tick": 108, "S": 96, "I": 13, "R": 41, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 105, "S": 97, "I": 14, "R": 39}, "policy": {"tick": 108, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 108}
+{"type": "truth", "tick": 109, "S": 96, "I": 12, "R": 42, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 105, "S": 97, "I": 14, "R": 39}, "policy": {"tick": 109, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 109}
+{"type": "truth", "tick": 110, "S": 95, "I": 13, "R": 42, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 110, "S": 95, "I": 13, "R": 42}, "policy": {"tick": 110, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 110}
+{"type": "truth", "tick": 111, "S": 95, "I": 13, "R": 42, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 110, "S": 95, "I": 13, "R": 42}, "policy": {"tick": 111, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 111}
+{"type": "truth", "tick": 112, "S": 95, "I": 12, "R": 43, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 110, "S": 95, "I": 13, "R": 42}, "policy": {"tick": 112, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 112}
+{"type": "truth", "tick": 113, "S": 95, "I": 12, "R": 43, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 110, "S": 95, "I": 13, "R": 42}, "policy": {"tick": 113, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 113}
+{"type": "truth", "tick": 114, "S": 95, "I": 11, "R": 44, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 110, "S": 95, "I": 13, "R": 42}, "policy": {"tick": 114, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 114}
+{"type": "truth", "tick": 115, "S": 95, "I": 11, "R": 44, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 115, "S": 95, "I": 11, "R": 44}, "policy": {"tick": 115, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 115}
+{"type": "truth", "tick": 116, "S": 94, "I": 8, "R": 48, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 115, "S": 95, "I": 11, "R": 44}, "policy": {"tick": 116, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 116}
+{"type": "truth", "tick": 117, "S": 94, "I": 7, "R": 49, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 115, "S": 95, "I": 11, "R": 44}, "policy": {"tick": 117, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 117}
+{"type": "truth", "tick": 118, "S": 94, "I": 7, "R": 49, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 115, "S": 95, "I": 11, "R": 44}, "policy": {"tick": 118, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 118}
+{"type": "truth", "tick": 119, "S": 92, "I": 8, "R": 50, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 115, "S": 95, "I": 11, "R": 44}, "policy": {"tick": 119, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 119}
+{"type": "truth", "tick": 120, "S": 92, "I": 8, "R": 50, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 120, "S": 92, "I": 8, "R": 50}, "policy": {"tick": 120, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 120}
+{"type": "truth", "tick": 121, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 120, "S": 92, "I": 8, "R": 50}, "policy": {"tick": 121, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 121}
+{"type": "truth", "tick": 122, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 120, "S": 92, "I": 8, "R": 50}, "policy": {"tick": 122, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 122}
+{"type": "truth", "tick": 123, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 120, "S": 92, "I": 8, "R": 50}, "policy": {"tick": 123, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 123}
+{"type": "truth", "tick": 124, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 120, "S": 92, "I": 8, "R": 50}, "policy": {"tick": 124, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 124}
+{"type": "truth", "tick": 125, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 125, "S": 92, "I": 7, "R": 51}, "policy": {"tick": 125, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 125}
+{"type": "truth", "tick": 126, "S": 92, "I": 7, "R": 51, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 125, "S": 92, "I": 7, "R": 51}, "policy": {"tick": 126, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 126}
+{"type": "truth", "tick": 127, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 125, "S": 92, "I": 7, "R": 51}, "policy": {"tick": 127, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 127}
+{"type": "truth", "tick": 128, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 125, "S": 92, "I": 7, "R": 51}, "policy": {"tick": 128, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 128}
+{"type": "truth", "tick": 129, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 125, "S": 92, "I": 7, "R": 51}, "policy": {"tick": 129, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 129}
+{"type": "truth", "tick": 130, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 130, "S": 92, "I": 6, "R": 52}, "policy": {"tick": 130, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 130}
+{"type": "truth", "tick": 131, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 130, "S": 92, "I": 6, "R": 52}, "policy": {"tick": 131, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 131}
+{"type": "truth", "tick": 132, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 130, "S": 92, "I": 6, "R": 52}, "policy": {"tick": 132, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 132}
+{"type": "truth", "tick": 133, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 130, "S": 92, "I": 6, "R": 52}, "policy": {"tick": 133, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 133}
+{"type": "truth", "tick": 134, "S": 92, "I": 6, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 130, "S": 92, "I": 6, "R": 52}, "policy": {"tick": 134, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 134}
+{"type": "truth", "tick": 135, "S": 91, "I": 7, "R": 52, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 135, "S": 91, "I": 7, "R": 52}, "policy": {"tick": 135, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 135}
+{"type": "truth", "tick": 136, "S": 91, "I": 6, "R": 53, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 135, "S": 91, "I": 7, "R": 52}, "policy": {"tick": 136, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 136}
+{"type": "truth", "tick": 137, "S": 91, "I": 5, "R": 54, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 135, "S": 91, "I": 7, "R": 52}, "policy": {"tick": 137, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 137}
+{"type": "truth", "tick": 138, "S": 91, "I": 4, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 135, "S": 91, "I": 7, "R": 52}, "policy": {"tick": 138, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 138}
+{"type": "truth", "tick": 139, "S": 91, "I": 4, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 135, "S": 91, "I": 7, "R": 52}, "policy": {"tick": 139, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 139}
+{"type": "truth", "tick": 140, "S": 89, "I": 6, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 140, "S": 89, "I": 6, "R": 55}, "policy": {"tick": 140, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 140}
+{"type": "truth", "tick": 141, "S": 87, "I": 8, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 140, "S": 89, "I": 6, "R": 55}, "policy": {"tick": 141, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 141}
+{"type": "truth", "tick": 142, "S": 87, "I": 8, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 140, "S": 89, "I": 6, "R": 55}, "policy": {"tick": 142, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 142}
+{"type": "truth", "tick": 143, "S": 87, "I": 8, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 140, "S": 89, "I": 6, "R": 55}, "policy": {"tick": 143, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 143}
+{"type": "truth", "tick": 144, "S": 87, "I": 8, "R": 55, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 140, "S": 89, "I": 6, "R": 55}, "policy": {"tick": 144, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 144}
+{"type": "truth", "tick": 145, "S": 87, "I": 7, "R": 56, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 145, "S": 87, "I": 7, "R": 56}, "policy": {"tick": 145, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 145}
+{"type": "truth", "tick": 146, "S": 87, "I": 7, "R": 56, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 145, "S": 87, "I": 7, "R": 56}, "policy": {"tick": 146, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 146}
+{"type": "truth", "tick": 147, "S": 87, "I": 6, "R": 57, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 145, "S": 87, "I": 7, "R": 56}, "policy": {"tick": 147, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 147}
+{"type": "truth", "tick": 148, "S": 87, "I": 6, "R": 57, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 145, "S": 87, "I": 7, "R": 56}, "policy": {"tick": 148, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 148}
+{"type": "truth", "tick": 149, "S": 87, "I": 6, "R": 57, "campaign_intensity": 0.8}
+{"type": "status", "kpis": {"tick": 145, "S": 87, "I": 7, "R": 56}, "policy": {"tick": 149, "campaign_intensity": 0.8, "closed_quadrants": [], "resource_multiplier": 1.0}, "tick": 149}

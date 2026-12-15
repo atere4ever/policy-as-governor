@@ -1,0 +1,36 @@
+# scenarios/scenario_3_behavioural.yaml
+# Scenario 3: Bottom-Up / Soft Lever (Agent Heuristics)
+# Dynamic behavioural shift — an information campaign launched at the
+# same tick as S2's lockdown, dampening movement probability scaled by
+# each agent's own compliance and risk_tolerance (no hard constraint).
+# Proves Policy-to-Agent interaction mechanism by reshaping decision
+# heuristics rather than the environment (H2, H4).
+#
+# Same grid/population/seed as S1 and S2 — campaign_intensity is the
+# ONLY variable that differs from S1, and closed_quadrants is the ONLY
+# thing that differs from S2's mechanism. This three-way controlled
+# design is what makes the H4 comparison (top-down vs bottom-up) valid.
+
+scenario_name: "S3_behavioural"
+description: "Information campaign (compliance-scaled movement dampening) from tick 30"
+
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45
+  recovery_rate: 0.04
+  quadrant_size: 4
+
+population:
+  n_agents: 150
+  n_seed_infected: 5
+  seed: 42
+
+run:
+  n_ticks: 150
+  aggregate_interval: 10
+
+policy_schedule:
+  "30":
+    closed_quadrants: []
+    campaign_intensity: 0.8

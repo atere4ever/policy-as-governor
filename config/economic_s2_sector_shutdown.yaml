@@ -1,0 +1,17 @@
+scenario_name: economic_s2_sector_shutdown
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45
+  recovery_rate: 0.04
+  quadrant_size: 5
+population:
+  n_agents: 150
+  n_seed_distressed: 5
+  seed: 42
+run:
+  n_ticks: 150
+  aggregate_interval: 10
+policy_schedule:
+  "30":
+    closed_quadrants: [[1, 1], [1, 2], [2, 1], [2, 2]]   # top-down: sector shutdown

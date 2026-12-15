@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy-as-Governor — Interactive Dashboard (recorded run replay)</title>
+<style>
+  :root { --bg:#fff; --side:#f0f2f6; --ink:#262730; --mute:#6b7280; --line:#e5e7eb; --red:#ff4b4b; --red-h:#e03e3e;
+          --ok-bg:#d1e7dd; --ok-ink:#0f5132; --ok-line:#badbcc; --queue-bg:#fff3cd; --queue-ink:#664d03; --queue-line:#ffecb5; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { font-family:"Source Sans Pro","Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  .app { display:flex; min-height:100vh; }
+  aside { width:320px; flex:none; background:var(--side); border-right:1px solid var(--line); padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+  aside h2 { margin:0 0 24px; font-size:20px; font-weight:600; }
+  .row { display:flex; justify-content:space-between; align-items:center; }
+  label.lbl { font-size:14px; font-weight:500; }
+  .val { font-size:12px; font-weight:600; color:var(--red); background:#fef2f2; border:1px solid #fecaca; padding:1px 8px; border-radius:4px; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; background:transparent; margin:10px 0 22px; }
+  input[type=range]::-webkit-slider-runnable-track { height:6px; background:#dfe2e7; border-radius:3px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; margin-top:-6px; border-radius:50%; background:var(--red); box-shadow:0 1px 3px rgba(0,0,0,.25); cursor:pointer; }
+  input[type=range]::-moz-range-track { height:6px; background:#dfe2e7; border-radius:3px; }
+  input[type=range]::-moz-range-thumb { width:18px; height:18px; border:0; border-radius:50%; background:var(--red); cursor:pointer; }
+  input[type=range]:focus { outline:none; }
+  input[type=range]:disabled::-webkit-slider-thumb { cursor:default; }
+  #apply { width:100%; padding:10px 16px; border:0; border-radius:6px; background:var(--red); color:#fff; font:500 14px inherit; font-family:inherit; cursor:pointer; margin-bottom:16px; }
+  #apply:hover { background:var(--red-h); }
+  #apply:disabled { background:#9ca3af; cursor:default; opacity:.75; }
+  .action-row { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; }
+  #resetDemo { border:1px solid #bcc3cc; background:#fff; color:#374151; border-radius:6px; padding:10px 13px; font-weight:650; cursor:pointer; }
+  #resetDemo:hover { background:#f3f4f6; }
+  #queued { padding:12px; border-radius:6px; font-size:14px; line-height:1.35; margin-bottom:10px; }
+  #queued.queued { background:var(--queue-bg); color:var(--queue-ink); border:1px solid var(--queue-line); }
+  #queued.applied { background:var(--ok-bg); color:var(--ok-ink); border:1px solid var(--ok-line); }
+  .hidden { display:none !important; }
+  .cap { font-size:12px; color:var(--mute); line-height:1.35; margin:0 0 8px; }
+  .engine { display:none; border-top:1px solid #d1d5db; padding-top:20px; }
+  .engine .t { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin-bottom:8px; }
+  .btns { display:flex; gap:8px; margin-bottom:12px; }
+  .btns button { border:0; border-radius:4px; padding:6px 12px; font:500 12px inherit; font-family:inherit; cursor:pointer; background:#e5e7eb; color:#374151; }
+  .btns button:hover { background:#d1d5db; }
+  .btns button.dark { flex:1; background:#1f2937; color:#fff; }
+  .speed { font-size:12px; color:var(--mute); }
+  .speed input { margin:6px 0 0; }
+  main { flex:1; padding:40px 48px; max-width:1200px; min-width:0; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
+  h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; }
+  .sub { color:var(--mute); font-size:14px; margin-top:4px; }
+  .badge { flex:none; font-size:12px; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; padding:5px 10px; border-radius:6px; white-space:nowrap; }
+  .section-label { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin:0 0 12px; }
+  .policy-card { background:#fff; border:1px solid #d7dce3; border-radius:8px; padding:14px; margin-bottom:16px; }
+  .policy-card .name { font-size:13px; color:var(--mute); margin-bottom:3px; }
+  .policy-card .lever { font-size:16px; font-weight:650; margin-bottom:13px; }
+  .policy-state { display:grid; grid-template-columns:1fr auto; gap:6px 12px; border-top:1px solid var(--line); padding-top:11px; }
+  .policy-state .key { font-size:12px; color:var(--mute); }
+  .policy-state .value { font-size:13px; font-weight:650; text-align:right; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:32px; }
+  .kpi .k { font-size:12px; font-weight:500; color:var(--mute); margin-bottom:4px; }
+  .kpi .v { font-size:32px; line-height:1.2; }
+  #wrap { position:relative; height:440px; }
+  canvas { width:100%; height:100%; display:block; }
+  .foot { margin-top:10px; font-size:12px; color:var(--mute); line-height:1.4; }
+  details.trace { margin-top:14px; border:1px solid var(--line); border-radius:7px; background:#fafbfc; }
+  details.trace summary { cursor:pointer; padding:10px 12px; font-size:12px; font-weight:650; color:#4b5563; }
+  .trace-body { padding:0 12px 12px; }
+  .trace-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 14px; margin-bottom:9px; }
+  .trace-item .tk { font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
+  .trace-item .tv { font:600 12px Consolas,monospace; color:#263445; margin-top:2px; }
+  .scope-note { font-size:11px; line-height:1.4; color:var(--mute); border-top:1px solid var(--line); padding-top:8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div>
+      <div class="section-label">01 · Intervention</div>
+      <div class="policy-card">
+        <div class="name">Policy lever</div>
+        <div class="lever">Public awareness campaign</div>
+        <div class="row"><label class="lbl" for="slider">Campaign intensity</label><span class="val" id="sval">0.80</span></div>
+        <input type="range" id="slider" min="0" max="1" step="0.05" value="0.8" disabled title="Recorded decision value">
+        <div class="policy-state">
+          <div class="key">Active campaign intensity</div><div class="value" id="activeStrength">0.00</div>
+          <div class="key">Policy status</div><div class="value" id="policyStatus">Configured policy</div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="apply" disabled>Apply policy override</button>
+        <button id="resetDemo" type="button" title="Return the replay to the start">Reset</button>
+      </div>
+      <div id="queued" class="hidden" role="status" aria-live="polite"></div>
+      <p class="cap">Applied atomically at the next tick boundary.</p>
+      <p class="cap" id="hint" style="color:#92400e">Playback pauses at tick 30. Apply the recorded override to continue.</p>
+    </div>
+    <div class="engine">
+      <div class="t">Replay controls</div>
+      <div class="btns">
+        <button class="dark" id="play">Pause</button>
+        <button id="reset">Restart</button>
+      </div>
+      <div class="speed">
+        <div class="row"><span>Speed</span><span id="slabel">0.5 s / tick</span></div>
+        <input type="range" id="speed" min="50" max="2000" step="50" value="500">
+      </div>
+    </div>
+  </aside>
+  <main>
+    <div class="head">
+      <div>
+        <h1>Policy-as-Governor</h1>
+        <div class="sub"><strong>Interactive Dashboard</strong><br>Observe → Interpret → Intervene. Policy changes while simulation state persists.</div>
+      </div>
+      <div class="badge">Recorded simulation replay</div>
+    </div>
+    <div class="section-label">02 · System state</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Susceptible</div><div class="v" id="kS">–</div></div>
+      <div class="kpi"><div class="k">Infected</div><div class="v" id="kI">–</div></div>
+      <div class="kpi"><div class="k">Recovered</div><div class="v" id="kR">–</div></div>
+      <div class="kpi"><div class="k">Current tick</div><div class="v" id="kT">–</div></div>
+    </div>
+    <div id="wrap"><canvas id="cv"></canvas></div>
+    <div class="foot">
+      Recorded simulation replay · Public Health · 150 agents · 20×20 grid · one run (seed 16)<br>
+      Analytics snapshot every 5 ticks, so the curve moves in steps.
+    </div>
+    <details class="trace">
+      <summary>Technical traceability and evidence scope</summary>
+      <div class="trace-body">
+        <div class="trace-grid">
+          <div class="trace-item"><div class="tk">Implementation field</div><div class="tv">campaign_intensity</div></div>
+          <div class="trace-item"><div class="tk">Transition</div><div class="tv">0.00 → 0.80</div></div>
+          <div class="trace-item"><div class="tk">Activation</div><div class="tv">t → t+1</div></div>
+          <div class="trace-item"><div class="tk">Recorded run</div><div class="tv">seed = 16</div></div>
+          <div class="trace-item"><div class="tk">Interfaces</div><div class="tv">/status · /override</div></div>
+          <div class="trace-item"><div class="tk">Issued</div><div class="tv">Tick 30</div></div>
+          <div class="trace-item"><div class="tk">In force</div><div class="tv">Tick 31</div></div>
+          <div class="trace-item"><div class="tk">Restart</div><div class="tv">No</div></div>
+          <div class="trace-item"><div class="tk">Agent state</div><div class="tv">Continues</div></div>
+          <div class="trace-item"><div class="tk">Trajectory</div><div class="tv">Unbroken</div></div>
+        </div>
+        <div class="scope-note">The override changes only the Policy Layer; the agent population is not re-initialised, so agent state continues. This replay shows the aggregate S/I/R trajectory only. Seed 16 identifies this single recorded run; it is separate from the paper's 30-seed statistical evaluation.</div>
+      </div>
+    </details>
+  </main>
+</div>
+<script>
+(function () {
+  "use strict";
+  var DATA = [[0,145,4,1,0.0],[1,145,4,1,0.0],[2,145,4,1,0.0],[3,145,4,1,0.0],[4,145,4,1,0.0],[5,141,7,2,0.0],[6,141,7,2,0.0],[7,141,7,2,0.0],[8,141,7,2,0.0],[9,141,7,2,0.0],[10,141,7,2,0.0],[11,141,7,2,0.0],[12,141,7,2,0.0],[13,141,7,2,0.0],[14,141,7,2,0.0],[15,139,8,3,0.0],[16,139,8,3,0.0],[17,139,8,3,0.0],[18,139,8,3,0.0],[19,139,8,3,0.0],[20,136,9,5,0.0],[21,136,9,5,0.0],[22,136,9,5,0.0],[23,136,9,5,0.0],[24,136,9,5,0.0],[25,134,10,6,0.0],[26,134,10,6,0.0],[27,134,10,6,0.0],[28,134,10,6,0.0],[29,134,10,6,0.0],[30,128,15,7,0.0],[31,128,15,7,0.8],[32,128,15,7,0.8],[33,128,15,7,0.8],[34,128,15,7,0.8],[35,125,12,13,0.8],[36,125,12,13,0.8],[37,125,12,13,0.8],[38,125,12,13,0.8],[39,125,12,13,0.8],[40,123,12,15,0.8],[41,123,12,15,0.8],[42,123,12,15,0.8],[43,123,12,15,0.8],[44,123,12,15,0.8],[45,119,15,16,0.8],[46,119,15,16,0.8],[47,119,15,16,0.8],[48,119,15,16,0.8],[49,119,15,16,0.8],[50,117,12,21,0.8],[51,117,12,21,0.8],[52,117,12,21,0.8],[53,117,12,21,0.8],[54,117,12,21,0.8],[55,116,11,23,0.8],[56,116,11,23,0.8],[57,116,11,23,0.8],[58,116,11,23,0.8],[59,116,11,23,0.8],[60,115,9,26,0.8],[61,115,9,26,0.8],[62,115,9,26,0.8],[63,115,9,26,0.8],[64,115,9,26,0.8],[65,114,8,28,0.8],[66,114,8,28,0.8],[67,114,8,28,0.8],[68,114,8,28,0.8],[69,114,8,28,0.8],[70,112,7,31,0.8],[71,112,7,31,0.8],[72,112,7,31,0.8],[73,112,7,31,0.8],[74,112,7,31,0.8],[75,111,8,31,0.8],[76,111,8,31,0.8],[77,111,8,31,0.8],[78,111,8,31,0.8],[79,111,8,31,0.8],[80,110,9,31,0.8],[81,110,9,31,0.8],[82,110,9,31,0.8],[83,110,9,31,0.8],[84,110,9,31,0.8],[85,108,8,34,0.8],[86,108,8,34,0.8],[87,108,8,34,0.8],[88,108,8,34,0.8],[89,108,8,34,0.8],[90,108,8,34,0.8],[91,108,8,34,0.8],[92,108,8,34,0.8],[93,108,8,34,0.8],[94,108,8,34,0.8],[95,103,10,37,0.8],[96,103,10,37,0.8],[97,103,10,37,0.8],[98,103,10,37,0.8],[99,103,10,37,0.8],[100,99,12,39,0.8],[101,99,12,39,0.8],[102,99,12,39,0.8],[103,99,12,39,0.8],[104,99,12,39,0.8],[105,97,14,39,0.8],[106,97,14,39,0.8],[107,97,14,39,0.8],[108,97,14,39,0.8],[109,97,14,39,0.8],[110,95,13,42,0.8],[111,95,13,42,0.8],[112,95,13,42,0.8],[113,95,13,42,0.8],[114,95,13,42,0.8],[115,95,11,44,0.8],[116,95,11,44,0.8],[117,95,11,44,0.8],[118,95,11,44,0.8],[119,95,11,44,0.8],[120,92,8,50,0.8],[121,92,8,50,0.8],[122,92,8,50,0.8],[123,92,8,50,0.8],[124,92,8,50,0.8],[125,92,7,51,0.8],[126,92,7,51,0.8],[127,92,7,51,0.8],[128,92,7,51,0.8],[129,92,7,51,0.8],[130,92,6,52,0.8],[131,92,6,52,0.8],[132,92,6,52,0.8],[133,92,6,52,0.8],[134,92,6,52,0.8],[135,91,7,52,0.8],[136,91,7,52,0.8],[137,91,7,52,0.8],[138,91,7,52,0.8],[139,91,7,52,0.8],[140,89,6,55,0.8],[141,89,6,55,0.8],[142,89,6,55,0.8],[143,89,6,55,0.8],[144,89,6,55,0.8],[145,87,7,56,0.8],[146,87,7,56,0.8],[147,87,7,56,0.8],[148,87,7,56,0.8],[149,87,7,56,0.8]];          // [tick, S, I, R, campaign_intensity] per tick, from the recorded /status readings
+  var OVT = 30, OVV = 0.8, REF = 14.0, REF_LABEL = "Reference threshold (demo)";
+
+  function $(id) { return document.getElementById(id); }
+  var idx, shown, applied, armed, marks, running = true, delay = 500, timer = null;
+
+  function init() {
+    idx = 0; shown = []; applied = false; armed = false; marks = [];
+    $("queued").className = "hidden"; $("queued").innerHTML = ""; $("hint").classList.remove("hidden");
+    $("apply").disabled = true;
+    $("activeStrength").textContent = "0.00";
+    $("policyStatus").textContent = "Configured policy";
+    advance();                               // first reading appears immediately
+  }
+
+  function advance() {
+    if (armed && !applied) return;           // waiting for the operator to apply the override
+    if (idx >= DATA.length) { setRunning(false); return; }
+    shown.push(DATA[idx]); idx++;
+    var cur = DATA[idx - 1];
+    if (applied && cur[0] >= OVT + 1 && $("queued").className !== "applied") {
+      $("queued").className = "applied";
+      $("queued").innerHTML = "<strong>OVERRIDE IN FORCE</strong><br>Campaign intensity: " + OVV.toFixed(2) + "<br>In force from: Tick " + (OVT + 1) + "<br>Simulation restarted: No";
+    }
+    if (cur[0] === OVT && !applied) {        // the recorded operator action happens here
+      armed = true; clearInterval(timer); running = false; $("play").textContent = "Play";
+      $("apply").disabled = false;
+      $("apply").style.boxShadow = "0 0 0 4px rgba(255,75,75,.35)";
+    }
+    render();
+  }
+
+  function render() {
+    var cur = shown[shown.length - 1];
+    $("kS").textContent = cur[1]; $("kI").textContent = cur[2]; $("kR").textContent = cur[3];
+    $("kT").textContent = cur[0];
+    $("activeStrength").textContent = cur[4].toFixed(2);
+    if (cur[0] >= OVT + 1 && applied) {
+      $("policyStatus").textContent = "In force since tick " + (OVT + 1);
+    } else if (applied) {
+      $("policyStatus").textContent = "Queued — in force from tick " + (OVT + 1);
+    } else {
+      $("policyStatus").textContent = "Configured policy";
+    }
+    draw();
+  }
+
+  function applyOverride() {
+    if (applied) return;
+    var cur = shown[shown.length - 1];
+    if (!armed) { $("hint").textContent = "Replay: the recorded override is issued at tick " + OVT + " (current tick " + cur[0] + ")."; return; }
+    applied = true; armed = false;
+    marks.push({ tick: OVT, value: OVV });
+    $("queued").className = "queued";
+    $("queued").innerHTML = "<strong>OVERRIDE QUEUED</strong><br>Campaign intensity: " + OVV.toFixed(2) + "<br>Issued: Tick " + OVT + "<br>In force from: Tick " + (OVT + 1);
+    $("apply").disabled = true; $("apply").style.boxShadow = "none"; $("hint").classList.add("hidden");
+    render();
+    setTimeout(function () { setRunning(true); }, 1200);
+  }
+
+  function setRunning(on) {
+    if (on && armed && !applied) return;
+    running = on; $("play").textContent = on ? "Pause" : "Play";
+    clearInterval(timer); if (on) timer = setInterval(advance, delay);
+  }
+
+  $("apply").addEventListener("click", applyOverride);
+  $("play").addEventListener("click", function () { setRunning(!running); });
+  $("reset").addEventListener("click", function () { clearInterval(timer); $("apply").style.boxShadow = "none"; init(); setRunning(true); });
+  $("resetDemo").addEventListener("click", function () { clearInterval(timer); $("apply").style.boxShadow = "none"; init(); setRunning(true); });
+  $("speed").addEventListener("input", function () {
+    delay = parseInt(this.value, 10); $("slabel").textContent = (delay / 1000).toFixed(2).replace(/0$/, "") + " s / tick";
+    if (running) setRunning(true);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "speed") return;
+    if (e.code === "Space") { e.preventDefault(); setRunning(!running); }
+    else if (e.key === "a" || e.key === "A") { applyOverride(); }
+  });
+
+  // ---------- Chart (plain canvas, no external libraries) ----------
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var FONT = "'Segoe UI', Helvetica, Arial, sans-serif";
+  function draw() {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h || !shown.length) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    var L = 56, R = 16, T = 16, B = 44, pw = w - L - R, ph = h - T - B;
+    var curTick = shown[shown.length - 1][0];
+    var maxTick = Math.max(60, Math.ceil((curTick + 5) / 10) * 10);
+    var peak = 0; shown.forEach(function (p) { if (p[2] > peak) peak = p[2]; });
+    var yMax = Math.max(20, Math.ceil((Math.max(peak, REF) * 1.2) / 5) * 5);
+    function X(t) { return L + (t / maxTick) * pw; }
+    function Y(v) { return T + ph - (v / yMax) * ph; }
+    ctx.font = "11px " + FONT; ctx.fillStyle = "#888"; ctx.strokeStyle = "#f0f0f0"; ctx.lineWidth = 1;
+    var yStep = yMax <= 30 ? 5 : 10; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var v = 0; v <= yMax; v += yStep) { ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(L + pw, Y(v)); ctx.stroke(); ctx.fillText(String(v), L - 8, Y(v)); }
+    ctx.textAlign = "center"; ctx.textBaseline = "top"; var xStep = maxTick <= 80 ? 10 : 20;
+    for (var t = 0; t <= maxTick; t += xStep) { ctx.beginPath(); ctx.moveTo(X(t), T); ctx.lineTo(X(t), T + ph); ctx.stroke(); ctx.fillText(String(t), X(t), T + ph + 8); }
+    ctx.fillStyle = "#666"; ctx.font = "12px " + FONT; ctx.textAlign = "center"; ctx.fillText("Tick", L + pw / 2, h - 18);
+    ctx.save(); ctx.translate(14, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("Infected agents (I)", 0, 0); ctx.restore();
+    ctx.setLineDash([6, 6]); ctx.strokeStyle = "#888"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, Y(REF)); ctx.lineTo(L + pw, Y(REF)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#888"; ctx.font = "11px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillText(REF_LABEL, L + 8, Y(REF) - 4);
+    ctx.strokeStyle = "#1f77b4"; ctx.lineWidth = 2; ctx.beginPath();
+    shown.forEach(function (p, i) { if (i) ctx.lineTo(X(p[0]), Y(p[2])); else ctx.moveTo(X(p[0]), Y(p[2])); }); ctx.stroke();
+    marks.forEach(function (m) {
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(m.tick), T); ctx.lineTo(X(m.tick), T + ph); ctx.stroke(); ctx.setLineDash([]);
+      var label = "OVERRIDE ISSUED";
+      var detail = "Campaign intensity → 0.80 · in force from tick 31";
+      ctx.font = "bold 12px " + FONT; ctx.fillStyle = "#c0392b"; var tw = Math.max(ctx.measureText(label).width, ctx.measureText(detail).width), left = X(m.tick) + 6 + tw > L + pw;
+      ctx.textAlign = left ? "right" : "left"; ctx.textBaseline = "top"; ctx.fillText(label, X(m.tick) + (left ? -6 : 6), T + 4);
+      ctx.font = "11px " + FONT; ctx.fillText(detail, X(m.tick) + (left ? -6 : 6), T + 20);
+    });
+  }
+  window.addEventListener("resize", draw);
+  init(); setRunning(true);
+})();
+</script>
+</body>
+</html>

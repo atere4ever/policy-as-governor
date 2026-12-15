@@ -1,0 +1,28 @@
+# scenarios/scenario_1_baseline.yaml
+# Scenario 1: Baseline / Control
+# Zero policy intervention. Emergent epidemic curve allowed to run its
+# natural course. Proves standard simulation validity and telemetry
+# pipeline baseline stability (supports H1).
+
+scenario_name: "S1_baseline"
+description: "No policy intervention; natural epidemic course"
+
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45
+  recovery_rate: 0.04
+  quadrant_size: 4
+
+population:
+  n_agents: 150
+  n_seed_infected: 5
+  seed: 42
+
+run:
+  n_ticks: 150
+  aggregate_interval: 10
+
+# No policy_schedule entries — PolicyLayer returns default (no closures,
+# no campaign) for every tick.
+policy_schedule: {}

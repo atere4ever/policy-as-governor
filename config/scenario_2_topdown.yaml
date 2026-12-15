@@ -1,0 +1,44 @@
+# scenarios/scenario_2_topdown.yaml
+# Scenario 2: Top-Down / Environmental Constraint
+# Direct environmental restriction — closing a contiguous block of grid
+# quadrants (simulating a localized lockdown of a district/zone) at a
+# fixed tick once the outbreak is established. Proves Policy-to-
+# Environment interaction without rewriting agent behaviour (H2, H4).
+#
+# Identical grid/population parameters to Scenario 1 (same seed) so the
+# only experimental variable is the policy_schedule below — this is the
+# controlled-comparison design that makes H4 meaningful.
+
+scenario_name: "S2_topdown"
+description: "Quadrant closure (localized lockdown) triggered at tick 30"
+
+grid:
+  width: 20
+  height: 20
+  transmission_rate: 0.45
+  recovery_rate: 0.04
+  quadrant_size: 4
+
+population:
+  n_agents: 150
+  n_seed_infected: 5
+  seed: 42
+
+run:
+  n_ticks: 150
+  aggregate_interval: 10
+
+# Quadrants are (x // 4, y // 4) on a 20x20 grid -> valid range (0,0)-(4,4).
+# Close a contiguous 2x2 block of quadrants from tick 30 onward, simulating
+# a lockdown imposed once early spread is confirmed (visible in S1 by ~t30).
+# Schedule keys are ticks; once a key is set, that policy persists until
+# overridden by a later scheduled tick (PolicyLayer reads nearest <= tick
+# in a real scheduler — see note in run_scenario.py update below).
+policy_schedule:
+  "30":
+    closed_quadrants:
+      - [1, 1]
+      - [1, 2]
+      - [2, 1]
+      - [2, 2]
+    campaign_intensity: 0.0

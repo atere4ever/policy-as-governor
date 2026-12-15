@@ -1,0 +1,4 @@
+a,b,df,t,p,significant_uncorrected,significant_bonferroni,alpha_bonferroni
+S1,S2,29,0.9381,0.355921,False,False,0.016667
+S1,S3,29,2.7093,0.011199,True,True,0.016667
+S2,S3,29,2.0856,0.045926,True,False,0.016667
