@@ -10,7 +10,7 @@ Status: Done | In progress | Ready | Blocked.
 
 Gate: the open decisions in the spec are answered (DEC-001 to DEC-008).
 
-## M2 v2 Policy layer (Done pending commit, 2026-12-16)
+## M2 v2 Policy layer (Done, 2026-12-16, commit b778a2b)
 
 Gate: `tests/run_all.py` green; `tests/equivalence_vs_v1.py` 210/210 identical; EVD-002 to EVD-007 verified.
 
@@ -22,7 +22,7 @@ Gate: `tests/run_all.py` green; `tests/equivalence_vs_v1.py` 210/210 identical; 
 | B-204 | Domain lever declarations | `domains/public_health.py`, `domains/economic_shock.py`; cell bounds from the grid (DEC-014) | Done |
 | B-205 | Generic API override and lever listing | `/override` takes any declared lever; `/levers` and `/status` list them (DEC-013); 422 on refusal | Done |
 | B-206 | Tests wired into the suite | `run_all.py` runs every test file, including `test_policy_v2.py` and `test_policy_reference.py` | Done |
-| B-207 | CI | `.github/workflows/tests.yml` runs the suite and the v1.0.0 equivalence job on every push | Done (verify on first push) |
+| B-207 | CI | `.github/workflows/tests.yml` runs the suite and the v1.0.0 equivalence job on every push | Done (CI run 49892498677 green) |
 
 ## M3 v2 Analytics layer and generic dashboard (Ready)
 
@@ -36,7 +36,7 @@ Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 
 | B-304 | Snapshot equivalence test | Every Aggregator snapshot at every interval equal to v1 for all 210 runs | Ready |
 | B-305 | `/status` and `/indicators` serve declared indicators | Indicator schema listed; snapshot keys are indicator names plus `tick` | Ready |
 | B-306 | Generic `dashboard/app.py` | Controls drawn from `/levers`, charts from indicators; no lever or state names in the file | Ready |
-| B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py` | Ready |
+| B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py`; the safety-net word `queue` is narrowed (for example to `queue_length`) so Python's `queue` module in `analytics/telemetry.py` is not flagged, and the change is recorded as a decision | Ready |
 | B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Ready |
 
 ## M4 v1 equivalence (Ready after M3)
