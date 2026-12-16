@@ -3,7 +3,9 @@ name: tests
 # Regression and equivalence gate for the v2 programme.
 # Every push and pull request runs the full suite, then re-runs all
 # 210 replication runs against the v1.0.0 release and requires them
-# to be identical (decision DEC-002, evidence EVD-002).
+# to be identical (decision DEC-002, evidence EVD-002), then regenerates every
+# output file in both trees and compares bytes, audit logs and the seed-16 demo
+# replay (M4; decision DEC-026, evidence EVD-019 to EVD-021).
 on:
   push:
   pull_request:
@@ -32,3 +34,4 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python tests/equivalence_vs_v1.py --v1 v1
+      - run: python tests/output_equivalence_vs_v1.py --v1 v1
