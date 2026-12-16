@@ -23,7 +23,7 @@ rather than having its claims silently widened.
 
 from typing import List, Dict, Any
 
-from analytics.telemetry import read_field
+from collections import Counter
 
 
 class SynchronousAggregator:
@@ -40,13 +40,21 @@ class SynchronousAggregator:
 
     def __init__(self, indicators):
         self._state = [s for s in indicators if s.family == "state"]
+        self._fields = list(dict.fromkeys(s.field for s in self._state))
         self.history: List[Dict[str, Any]] = []
 
     def step(self, tick: int, agents) -> None:
         """Called every tick. Performs the full aggregation work regardless of
         whether the result is used downstream, mirroring a synchronous
-        architecture where KPI code is invoked from the simulation loop."""
+        architecture where KPI code is invoked from the simulation loop.
+
+        One pass over the agents per state field, reading the field as a plain
+        attribute, as v1's comparator did. The comparison then measures
+        interval batching, not the cost of a generic field reader (DEC-025)."""
         row: Dict[str, Any] = {"tick": tick}
-        for s in self._state:
-            row[s.name] = sum(1 for a in agents if read_field(a, s.field) == s.category)
+        for f in self._fields:
+            tally = Counter(getattr(a, f, None) for a in agents)
+            for s in self._state:
+                if s.field == f:
+                    row[s.name] = tally.get(s.category, 0)
         self.history.append(row)
