@@ -39,7 +39,7 @@ Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 
 | B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py`; the safety-net word `queue` is narrowed (DEC-015) | Done |
 | B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Done (the benchmark now uses the real Aggregator, not a local mirror; its H3 numbers are re-run in M7, EVD-012) |
 
-## M4 v1 equivalence (Done pending commit, 2026-12-16)
+## M4 v1 equivalence (Done, 2026-12-16; commit 3e417a1, CI run 49929846486 green)
 
 Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from the v1.0.0 tag.
 
@@ -49,8 +49,9 @@ Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from
 | B-402 | Regenerated v1 equals committed v1 | Same files after line-ending normalisation (replaces EVD-001; 19 of the 23 are committed in v1.0.0) | Done |
 | B-403 | Audit log equivalence | Audit logs equal to v1 with `fields` normalised (DEC-009), for the replication schedules and the seed-16 demo (EVD-020) | Done |
 | B-404 | Seed-16 demo replay, automated | Status and truth rows equal to `demo/real_run_seed16.jsonl`, through a single-threaded replay proved on v1.0.0 (DEC-026, EVD-021) | Done |
+| B-405 | M4 close-out | The gate skips a local virtual environment; audit compared with v1.0.0 for overrides of every lever kind; CI actions on Node.js 24 (`checkout@v5`, `setup-python@v6`); registers point the manual checks at the automated ones | Done pending CI |
 
-## M5 Urban Mobility baseline (Ready once M4 is committed; sizing decisions still open)
+## M5 Urban Mobility baseline (Ready; sizing decisions still open)
 
 Gate: sanity criteria met; parameters, lever settings and expected directions frozen and committed with their hash before any intervention run.
 

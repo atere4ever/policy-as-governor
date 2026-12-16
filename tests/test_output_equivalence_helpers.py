@@ -60,6 +60,11 @@ with tempfile.TemporaryDirectory() as d:
     s1 = m4.snapshot(d); open(os.path.join(d, "a.csv"), "wb").write(b"9"); s2 = m4.snapshot(d)
 check("snapshot: lists files with relative paths, ignores caches and .git, and sees a change",
       sorted(s1) == ["a.csv", "sub/b.csv"] and s1["sub/b.csv"] == s2["sub/b.csv"] and s1["a.csv"] != s2["a.csv"])
+with tempfile.TemporaryDirectory() as d:
+    for p in (".venv/Lib/x.py", "venv/bin/y", "a.csv"):
+        os.makedirs(os.path.dirname(os.path.join(d, p)) or d, exist_ok=True); open(os.path.join(d, p), "wb").write(b"1")
+    s3 = m4.snapshot(d)
+check("snapshot: a virtual environment (.venv or venv) is not hashed", sorted(s3) == ["a.csv"], str(sorted(s3)))
 check("declared differences are the ones in the module docstring (DEC-026)",
       m4.V2_REMOVED == {"status.policy.resource_multiplier"} and m4.V2_ADDED == {"status.levers", "status.indicators"}
       and len(m4.REC_ADDED) == 2 and m4.EXPECTED_FILES == 23)

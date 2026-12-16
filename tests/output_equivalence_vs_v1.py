@@ -12,8 +12,9 @@ its own process, so the two sets of modules never mix.
   B-402  Every regenerated v1 file that v1.0.0 also commits equals the committed file once line endings
          are normalised (csv.writer writes CRLF, the repository stores LF: .gitattributes).
   B-403  The policy audit log of every replication configuration (7 configs, with and without an
-         operator override) and of the seed-16 demo equals v1.0.0's, apart from wall_time, with override
-         'fields' compared in normalised form (DEC-009).
+         operator override), of overrides of every Economic Shock lever kind on the S3 schedule, and of
+         the seed-16 demo equals v1.0.0's, apart from wall_time, with override 'fields' compared in
+         normalised form (DEC-009).
   B-404  The seed-16 demo is replayed through the real API, tick by tick, in this tree and in v1.0.0.
          v1.0.0's replay must equal demo/real_run_seed16.jsonl apart from the two response fields the
          recording predates (this proves the harness); this tree's replay must equal v1.0.0's replay apart
@@ -114,11 +115,14 @@ def norm_events(evs, unused=None):
     return out
 
 
+VENVS = (".venv", "venv")          # a local virtual environment is neither copied nor hashed
+
+
 def snapshot(root):
     """relative path -> sha256 of every file under root, ignoring caches."""
     out = {}
     for d, dirs, files in os.walk(root):
-        dirs[:] = [x for x in dirs if x not in (".git", "__pycache__", ".pytest_cache")]
+        dirs[:] = [x for x in dirs if x not in (".git", "__pycache__", ".pytest_cache", *VENVS)]
         for f in files:
             if f.endswith(".pyc"): continue
             p = os.path.join(d, f)
@@ -145,6 +149,18 @@ for name, (dom, path) in CASES.items():
             if override and t == 30: policy.inject_override(campaign_intensity=0.8)
             policy.get_state(t)
         out[f"{name}/{'override' if override else 'schedule'}"] = policy.events()
+# Overrides of every Economic Shock lever kind on top of its S3 schedule: cells given out of order and as
+# tuples, an int where a float is declared, a clearing of the cells. Exercises the DEC-009 normalisation
+# against the tag, not only against the in-repository reference copy.
+if "ec-S3" in CASES:
+    cfg = yaml.safe_load(open(CASES["ec-S3"][1]))
+    policy = PolicyLayer(dec.levers(cfg), cfg) if V2 else PolicyLayer(cfg)
+    OVR = {40: dict(campaign_intensity=1), 50: dict(closed_quadrants=[(2, 2), (0, 1)], resource_multiplier=1.5),
+           70: dict(closed_quadrants=[])}
+    for t in range(cfg["run"]["n_ticks"]):
+        if t in OVR: policy.inject_override(**OVR[t])
+        policy.get_state(t)
+    out["ec-S3/every-lever"] = policy.events()
 json.dump(out, sys.stdout)
 '''
 
@@ -205,7 +221,7 @@ def free_port():
 
 def regenerate(src, dst):
     """Copy a tree, run every generator in the copy, return (committed bytes before, files changed or new)."""
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".pytest_cache"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".pytest_cache", *VENVS))
     before = snapshot(dst)
     committed = {p: open(os.path.join(dst, p), "rb").read() for p in before}
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
@@ -221,7 +237,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--v1", required=True); a = ap.parse_args()
     v1 = os.path.abspath(a.v1); fails = []
     def report(name, ok, detail=""):
-        print(("PASS " if ok else "FAIL ") + name + (f"\n     {detail}" if detail and not ok else ""));
+        print(("PASS " if ok else "FAIL ") + name + (f"\n     {detail}" if detail and not ok else ""))
         if not ok: fails.append(name)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -251,8 +267,11 @@ def main():
     def unused(k): return UNUSED_PH_LEVER if k.startswith("ph-") else None
     badk = [k for k in old if norm_events(old[k], unused(k)) != norm_events(new.get(k, []), unused(k))]
     n_ev = sum(len(v) for v in old.values())
-    report(f"B-403 audit logs of {len(old)} replication runs ({len(cases)} configs, with and without an override; "
-           f"{n_ev} events) equal v1.0.0's", not badk and set(old) == set(new) and n_ev > 0, f"different: {badk}")
+    kinds = {k for e in old.get("ec-S3/every-lever", []) for k in e.get("fields", {})}
+    report(f"B-403 audit logs of {len(old)} runs ({len(cases)} configs, with and without an override, plus every "
+           f"Economic Shock lever kind overridden; {n_ev} events) equal v1.0.0's",
+           not badk and set(old) == set(new) and n_ev > 0
+           and kinds == {"campaign_intensity", "closed_quadrants", "resource_multiplier"}, f"different: {badk}; kinds {sorted(kinds)}")
 
     # B-404 and B-403 for the seed-16 demo
     gold = [json.loads(l) for l in open(GOLD)]
