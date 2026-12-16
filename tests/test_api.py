@@ -18,7 +18,8 @@ def check(name, ok, detail=""):
 check("default bind address is 127.0.0.1 (server thread)", inspect.signature(api_server._ServerThread.__init__).parameters["host"].default == "127.0.0.1")
 check("default bind address is 127.0.0.1 (start function)", inspect.signature(api_server.start_api_server_in_thread).parameters["host"].default == "127.0.0.1")
 
-policy = PolicyLayer({"policy_schedule": {}}); agg = Aggregator(TelemetryBuffer(), interval_ticks=5)
+from domains.economic_shock import levers as ECON
+policy = PolicyLayer(ECON({}), {"policy_schedule": {}}); agg = Aggregator(TelemetryBuffer(), interval_ticks=5)
 th = api_server.start_api_server_in_thread(policy, agg, host="127.0.0.1", port=8765)
 for _ in range(50):
     try: requests.get(B + "/health", timeout=1); break
@@ -34,7 +35,17 @@ try:
     for bad in ({"campaign_intensity": 5}, {"campaign_intensity": -0.1}, {"resource_multiplier": -1}, {"campaign_intensity": "abc"}):
         r = requests.post(B + "/override", json=bad)
         check(f"rejects {bad} with 422", r.status_code == 422, str(r.status_code))
-    check("rejected requests change nothing", requests.get(B + "/events").json()["events"] == [] and policy.peek_state(30).campaign_intensity == 0.0)
+    evs = requests.get(B + "/events").json()["events"]
+    check("rejected requests are logged as override_refused and change nothing",
+          len(evs) == 4 and all(e["type"] == "override_refused" for e in evs) and policy.peek_state(30).campaign_intensity == 0.0 and policy.transitions() == [], str(evs))
+    lv = requests.get(B + "/levers").json()["levers"]
+    check("/status also lists the declared levers", [d["name"] for d in requests.get(B + "/status").json().get("levers", [])] == [d["name"] for d in lv])
+    check("/levers lists the declared levers in order", [d["name"] for d in lv] == ["closed_quadrants", "campaign_intensity", "resource_multiplier"], str(lv))
+    r = requests.post(B + "/override", json={"toll": 1.0})
+    check("unknown lever rejected with 422 naming it", r.status_code == 422 and "toll" in r.text, r.text)
+    r = requests.post(B + "/override", json={"campaign_intensity": 0.5, "resource_multiplier": -1})
+    check("multi-field override with one bad field is refused whole", r.status_code == 422 and policy.peek_state(30).campaign_intensity == 0.0)
+    check("a non-object body is rejected", requests.post(B + "/override", json=[1, 2]).status_code == 422)
 
     r = requests.post(B + "/override", json={"campaign_intensity": 0.8})
     j = r.json()

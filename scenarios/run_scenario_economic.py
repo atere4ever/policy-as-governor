@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 # --- UNCHANGED core imports (byte-identical files; see diff in README) ---
 from policy.policy_layer import PolicyLayer
+from domains.economic_shock import levers as domain_levers
 from analytics.telemetry import TelemetryBuffer, Aggregator
 
 # --- Domain-specific imports (the only thing that differs from run_scenario.py) ---
@@ -44,7 +45,7 @@ def run(config_path: str):
     pop_cfg = cfg["population"]
     run_cfg = cfg["run"]
 
-    policy = PolicyLayer(cfg)  # <-- unchanged core class, no domain awareness needed
+    policy = PolicyLayer(domain_levers(cfg), cfg)  # core class unchanged; the domain declares its levers
     market = Market(
         width=market_cfg["width"],
         height=market_cfg["height"],

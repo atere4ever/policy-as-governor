@@ -6,6 +6,7 @@ Needs: pip install fastapi uvicorn requests pyyaml"""
 import sys, os, json, time, threading, yaml, requests
 ROOT=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,ROOT)
 from policy.policy_layer import PolicyLayer
+from domains.public_health import levers as domain_levers
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -14,7 +15,7 @@ SEED=int(sys.argv[1]); INTERVAL=5; REF=14.0; VAL=0.8; DELAY=0.1; OUT=sys.argv[2]
 cfg=yaml.safe_load(open(f"{ROOT}/config/scenario_1_baseline.yaml"))
 cfg["scenario_name"]=f"live_demo_seed{SEED}"; cfg["population"]["seed"]=SEED; cfg["run"]["aggregate_interval"]=INTERVAL
 g,p,r=cfg["grid"],cfg["population"],cfg["run"]
-policy=PolicyLayer(cfg)
+policy=PolicyLayer(domain_levers(cfg), cfg)
 grid=Grid(g["width"],g["height"],g["transmission_rate"],g["recovery_rate"],g["quadrant_size"])
 pop=AgentPopulation(build_initial_agents(p["n_agents"],g["width"],g["height"],p["n_seed_infected"],seed=SEED),seed=SEED)
 buf=TelemetryBuffer(); agg=Aggregator(buf,interval_ticks=INTERVAL)

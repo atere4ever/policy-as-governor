@@ -40,6 +40,7 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
+from domains.public_health import levers as domain_levers
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -73,7 +74,7 @@ def run(config_path: str, enable_api: bool = False):
     pop_cfg = cfg["population"]
     run_cfg = cfg["run"]
 
-    policy = PolicyLayer(cfg)
+    policy = PolicyLayer(domain_levers(cfg), cfg)
     grid = Grid(
         width=grid_cfg["width"],
         height=grid_cfg["height"],

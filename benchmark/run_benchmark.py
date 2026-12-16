@@ -42,6 +42,7 @@ import statistics
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
+from domains.public_health import levers as domain_levers
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from benchmark.sync_analytics import SynchronousAggregator
@@ -121,7 +122,7 @@ def build_world(n_agents: int, seed: int):
         n_agents=n_agents, grid_width=side, grid_height=side,
         n_seed_infected=max(1, n_agents // 50), seed=seed,
     )
-    policy = PolicyLayer({"policy_schedule": {}})
+    policy = PolicyLayer(domain_levers({}), {"policy_schedule": {}})
     return grid, agents, policy
 
 

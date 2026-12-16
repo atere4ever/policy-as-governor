@@ -45,12 +45,14 @@ Dependencies:
 """
 
 import threading
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 import uvicorn
 import logging
+
+from policy.policy_layer import LeverError
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -58,34 +60,11 @@ logger = logging.getLogger(__name__)
 
 # --- Pydantic Models ---
 
-class OverrideRequest(BaseModel):
-    """
-    Policy override request from the dashboard.
-    Maps directly to PolicyLayer.inject_override() parameters.
-    Only provided fields are updated; None values are ignored.
-
-    Quadrant format: strings in either "row,col" or "[row, col]" form.
-    Both are accepted and converted internally.
-    """
-    # Range-checked: out-of-range or non-finite values are rejected with a 422
-    # instead of reaching the PolicyState.
-    campaign_intensity: Optional[float] = Field(default=None, ge=0.0, le=1.0, allow_inf_nan=False)
-    closed_quadrants: Optional[List[str]] = None
-    resource_multiplier: Optional[float] = Field(default=None, ge=0.0, allow_inf_nan=False)
-
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "campaign_intensity": 0.8,
-                "closed_quadrants": ["1,1", "1,2", "2,1", "2,2"],
-            }
-        }
-
-
 class StatusResponse(BaseModel):
     """Response for the /status endpoint."""
     kpis: Dict[str, Any]
     policy: Dict[str, Any]
+    levers: List[Dict[str, Any]] = []
     tick: int
 
 
@@ -128,13 +107,13 @@ def update_tick(tick: int) -> None:
     _current_tick = tick
 
 
-def _parse_quadrant(q: str) -> List[int]:
+def _parse_cell(q: str) -> List[int]:
     """
-    Parse a quadrant string into a [row, col] integer list.
+    Parse a cell string into a [row, col] integer list.
 
     Accepts both "row,col" and "[row, col]" formats, handling
     the bracket notation that Python's list repr produces when
-    quadrants are round-tripped through session state.
+    cells are round-tripped through session state.
     """
     cleaned = q.strip().strip("[]")
     return [int(c.strip()) for c in cleaned.split(",")]
@@ -190,28 +169,31 @@ async def get_status():
     # Falls back to get_state for a PolicyLayer without the audit trail.
     _read_state = getattr(_policy_layer, "peek_state", _policy_layer.get_state)
     policy_state = _read_state(_current_tick)
-    policy_dict = {
-        "tick": policy_state.tick,
-        "campaign_intensity": policy_state.campaign_intensity,
-        "closed_quadrants": [list(q) for q in policy_state.closed_quadrants],
-        "resource_multiplier": policy_state.resource_multiplier,
-    }
+    # Whatever levers the domain declares, in declaration order.
+    policy_dict = _policy_layer.state_dict(policy_state)
 
     # Aggregator.latest_metrics is a property that returns the last
     # computed snapshot — added to Aggregator to support this API.
     kpis = _aggregator.latest_metrics
 
-    logger.debug(f"[API] Status: tick={_current_tick}, I={kpis.get('I', 0)}")
-    return {"kpis": kpis, "policy": policy_dict, "tick": _current_tick}
+    logger.debug(f"[API] Status: tick={_current_tick}, kpis={kpis}")
+    return {"kpis": kpis, "policy": policy_dict,
+            "levers": _policy_layer.describe_levers(), "tick": _current_tick}
 
 
 @app.post("/override")
-async def apply_override(request: OverrideRequest):
+async def apply_override(request: Dict[str, Any] = Body(...)):
     """
-    Intervene: Inject a policy override via the PolicyLayer.
+    Intervene: inject a policy override via the PolicyLayer.
 
-    Accepts quadrant strings in "row,col" or "[row, col]" format.
-    The override is applied to the PolicyLayer and consumed by agents
+    The body is a JSON object whose keys are the domain's declared levers
+    (see GET /levers). The PolicyLayer validates every field against its
+    declaration: an unknown lever, a wrong type or an out-of-range value is
+    refused with a 422, recorded in the audit log as override_refused, and
+    changes nothing. A multi-field override with one bad field is refused whole.
+
+    Cell levers accept "row,col" or "[row, col]" strings as well as [row, col]
+    pairs. The override is applied to the PolicyLayer and consumed by agents
     on the next simulation tick. No simulation restart occurs.
     """
     if _policy_layer is None:
@@ -220,26 +202,28 @@ async def apply_override(request: OverrideRequest):
             detail="Simulation not initialised. Call initialise_api() first."
         )
 
-    override_kwargs = request.dict(exclude_unset=True)
-
-    if "closed_quadrants" in override_kwargs:
-        raw = override_kwargs["closed_quadrants"]
-        if raw:
-            try:
-                override_kwargs["closed_quadrants"] = [
-                    _parse_quadrant(q) for q in raw
-                ]
-            except (ValueError, AttributeError) as e:
-                raise HTTPException(
-                    status_code=422,
-                    detail=f"Invalid quadrant format: {e}. "
-                           f"Expected 'row,col' or '[row, col]'."
-                )
-        else:
-            override_kwargs["closed_quadrants"] = []
+    override_kwargs = dict(request)
+    by_name = {s.name: s for s in _policy_layer.levers}
+    for name, spec in by_name.items():
+        if spec.kind == "cells" and name in override_kwargs:
+            raw = override_kwargs[name]
+            if isinstance(raw, list) and any(isinstance(q, str) for q in raw):
+                try:
+                    override_kwargs[name] = [
+                        _parse_cell(q) if isinstance(q, str) else q for q in raw
+                    ]
+                except (ValueError, AttributeError) as e:
+                    raise HTTPException(
+                        status_code=422,
+                        detail=f"Invalid cell format: {e}. "
+                               f"Expected 'row,col' or '[row, col]'."
+                    )
 
     logger.info(f"[ADL] inject_override({override_kwargs})")
-    event = _policy_layer.inject_override(**override_kwargs)
+    try:
+        event = _policy_layer.inject_override(**override_kwargs)
+    except LeverError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     event = event if isinstance(event, dict) else {}
 
     return {
@@ -252,6 +236,17 @@ async def apply_override(request: OverrideRequest):
         "issued_during_tick": event.get("issued_during_tick"),
         "override_id": event.get("override_id"),
     }
+
+
+@app.get("/levers")
+async def get_levers():
+    """The domain's declared levers: name, kind, default, range and description."""
+    if _policy_layer is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Simulation not initialised. Call initialise_api() first."
+        )
+    return {"levers": _policy_layer.describe_levers()}
 
 
 @app.get("/events")

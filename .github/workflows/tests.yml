@@ -1,0 +1,34 @@
+name: tests
+
+# Regression and equivalence gate for the v2 programme.
+# Every push and pull request runs the full suite, then re-runs all
+# 210 replication runs against the v1.0.0 release and requires them
+# to be identical (decision D-02, evidence E-02).
+on:
+  push:
+  pull_request:
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python tests/run_all.py
+
+  equivalence-vs-v1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.0.0
+          path: v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python tests/equivalence_vs_v1.py --v1 v1

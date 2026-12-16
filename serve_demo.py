@@ -7,6 +7,7 @@ Needs: pip install fastapi uvicorn requests pyyaml streamlit plotly pandas"""
 import sys, os, time, argparse, yaml
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 from policy.policy_layer import PolicyLayer
+from domains.public_health import levers as domain_levers
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -19,7 +20,7 @@ ap.add_argument("--linger", type=float, default=15.0, help="seconds to keep the 
 a = ap.parse_args()
 cfg = yaml.safe_load(open(os.path.join(ROOT, "config", "scenario_1_baseline.yaml")))
 g, p = cfg["grid"], cfg["population"]
-policy = PolicyLayer(cfg)
+policy = PolicyLayer(domain_levers(cfg), cfg)
 grid = Grid(g["width"], g["height"], g["transmission_rate"], g["recovery_rate"], g["quadrant_size"])
 pop = AgentPopulation(build_initial_agents(p["n_agents"], g["width"], g["height"], p["n_seed_infected"], seed=a.seed), seed=a.seed)
 buf = TelemetryBuffer(); agg = Aggregator(buf, interval_ticks=a.interval)

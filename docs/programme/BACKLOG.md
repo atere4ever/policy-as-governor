@@ -1,0 +1,76 @@
+# Implementation backlog
+
+Controlled list. Each item has acceptance criteria; it closes only when all are
+met and CI is green. A milestone closes only when every item in it is closed
+and its gate holds. Changes to scope are recorded in `DECISIONS.md`.
+
+Status: Done | In progress | Ready | Blocked.
+
+## M1 Spec agreed (Done, 2026-12-16)
+
+Gate: the open decisions in the spec are answered (D-01 to D-08).
+
+## M2 v2 Policy layer (Done pending commit, 2026-12-16)
+
+Gate: `tests/run_all.py` green; `tests/equivalence_vs_v1.py` 210/210 identical; E-02 to E-07 verified.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-201 | `LeverSpec` and validation | Five kinds; a spec with an invalid name, kind, bounds, choices or default cannot be built | Done |
+| B-202 | Generic `PolicyLayer(levers, config)` | No lever names in `policy/`; schedules validated at construction; overrides validated and refused whole | Done |
+| B-203 | Refusal audit | `override_refused` event with fields, reason and tick; no `override_id` consumed (D-12) | Done |
+| B-204 | Domain lever declarations | `domains/public_health.py`, `domains/economic_shock.py`; cell bounds from the grid (D-14) | Done |
+| B-205 | Generic API override and lever listing | `/override` takes any declared lever; `/levers` and `/status` list them (D-13); 422 on refusal | Done |
+| B-206 | Tests wired into the suite | `run_all.py` runs every test file, including `test_policy_v2.py` and `test_policy_reference.py` | Done |
+| B-207 | CI | `.github/workflows/tests.yml` runs the suite and the v1.0.0 equivalence job on every push | Done (verify on first push) |
+
+## M3 v2 Analytics layer and generic dashboard (Ready)
+
+Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 210 runs; `analytics/` and `dashboard/app.py` pass the domain-literal search.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-301 | `IndicatorSpec` | State and window families; `source` agents or environment; a malformed spec cannot be built | Ready |
+| B-302 | Generic `Aggregator(indicators, ...)` | Field read as attribute, then mapping key; state carry-over across intervals; window indicators only where the field is present; null when absent (D-05); no state names in `analytics/` | Ready |
+| B-303 | Domain indicator declarations | Public Health S, I, R and Economic Shock state counts reproduce the v1 snapshots exactly | Ready |
+| B-304 | Snapshot equivalence test | Every Aggregator snapshot at every interval equal to v1 for all 210 runs | Ready |
+| B-305 | `/status` and `/indicators` serve declared indicators | Indicator schema listed; snapshot keys are indicator names plus `tick` | Ready |
+| B-306 | Generic `dashboard/app.py` | Controls drawn from `/levers`, charts from indicators; no lever or state names in the file | Ready |
+| B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py` | Ready |
+| B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Ready |
+
+## M4 v1 equivalence (Ready after M3)
+
+Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from the v1.0.0 tag.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-401 | Automated byte-level equivalence | Script regenerates all 21 v1 output files from the tag and from v2 in the same environment, and compares bytes; runs in CI | Ready |
+| B-402 | Regenerated v1 equals committed v1 | Same files after line-ending normalisation (E-01, automated) | Ready |
+| B-403 | Audit log equivalence | Audit logs equal to v1 with `fields` normalised (D-09), for the replication schedules and the seed-16 demo | Ready |
+| B-404 | Seed-16 demo replay, automated | Status and truth rows equal to `demo/real_run_seed16.jsonl` | Ready |
+
+## M5 Urban Mobility baseline (Blocked by M4)
+
+Gate: sanity criteria met; parameters, lever settings and expected directions frozen and committed with their hash before any intervention run.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-501 | River-grid network and route cache | Two or three bridges; routes computed once per set of closed zones (D-07) | Blocked |
+| B-502 | Commuter agents and mode choice | Mode choice compares car cost (time plus charge, weighted by value of time) with transit time including its queue | Blocked |
+| B-503 | Transit with finite capacity and its own queue | Transit queue length emitted by the environment | Blocked |
+| B-504 | Movement and failure rules | Seeded shuffled order; capacity counted at entry; disconnected trips fail and are counted | Blocked |
+| B-505 | Mobility levers and indicators | Four levers; state and window indicators, including `trips_failed` and peak queue | Blocked |
+| B-506 | Sanity criteria and freeze | No gridlock; most trips complete in a cycle; minimum completed trips set; config hash committed | Blocked |
+
+## M6 Mobility experiments (Blocked by M5)
+
+Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
+
+## M7 Cross-domain checks (Blocked by M6)
+
+Gate: E-09 to E-12 verified.
+
+## M8 Release (Blocked by M7)
+
+Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or recorded as a decision); v2.0.0 tagged; public repository updated from the private one; new Figshare version; `PROVENANCE.md` updated; `docs/programme/` reviewed before publishing.

@@ -19,6 +19,7 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
+from domains.public_health import levers as domain_levers
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -27,7 +28,7 @@ from dashboard.api_server import start_api_server_in_thread, update_tick
 N_TICKS = 200
 TICK_DELAY_S = 0.05  # artificial slowdown, ~10s total, gives a client time to poll
 
-policy = PolicyLayer({"policy_schedule": {}})
+policy = PolicyLayer(domain_levers({}), {"policy_schedule": {}})
 grid = Grid(width=20, height=20, transmission_rate=0.45, recovery_rate=0.04, quadrant_size=5)
 agents = build_initial_agents(n_agents=150, grid_width=20, grid_height=20, n_seed_infected=5, seed=42)
 population = AgentPopulation(agents, seed=42)
