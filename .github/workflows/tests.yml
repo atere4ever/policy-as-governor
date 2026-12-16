@@ -3,7 +3,7 @@ name: tests
 # Regression and equivalence gate for the v2 programme.
 # Every push and pull request runs the full suite, then re-runs all
 # 210 replication runs against the v1.0.0 release and requires them
-# to be identical (decision D-02, evidence E-02).
+# to be identical (decision DEC-002, evidence EVD-002).
 on:
   push:
   pull_request:

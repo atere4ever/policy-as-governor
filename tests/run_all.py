@@ -2,7 +2,7 @@
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 tests = ["test_policy_events.py", "test_policy_v2.py", "test_policy_reference.py", "test_api.py",
-         "test_core_domain_free.py", "test_reproducibility.py", "test_paper_numbers.py"]
+         "test_core_domain_free.py", "test_registers.py", "test_reproducibility.py", "test_paper_numbers.py"]
 failed = []
 for t in tests:
     print(f"\n=== {t} ===", flush=True)

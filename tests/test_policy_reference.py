@@ -2,7 +2,7 @@
 Same configs, same schedules and overrides, 100 ticks:
   * every PolicyState equal, lever for lever;
   * every audit event equal apart from wall_time, with override 'fields'
-    compared in normalised form (decision D-09: v2 logs cleaned values,
+    compared in normalised form (decision DEC-009: v2 logs cleaned values,
     so cells are sorted lists and numbers are floats).
 The reference file is tests/reference/policy_layer_v1.py, extracted from the
 v1.0.0 tag. Run from the repository root:  python tests/test_policy_reference.py"""
