@@ -24,7 +24,7 @@ Gate: `tests/run_all.py` green; `tests/equivalence_vs_v1.py` 210/210 identical; 
 | B-206 | Tests wired into the suite | `run_all.py` runs every test file, including `test_policy_v2.py` and `test_policy_reference.py` | Done |
 | B-207 | CI | `.github/workflows/tests.yml` runs the suite and the v1.0.0 equivalence job on every push | Done (CI run 49892498677 green) |
 
-## M3 v2 Analytics layer and generic dashboard (Done pending commit, 2026-12-16)
+## M3 v2 Analytics layer and generic dashboard (Done, 2026-12-16; commits 0c8db74 and a9eeed9, CI runs 49912359071 and 49915013788 green)
 
 Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 210 runs; `analytics/` and `dashboard/app.py` pass the domain-literal search.
 
