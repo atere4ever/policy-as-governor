@@ -10,9 +10,9 @@ the supplied scaffold; this file is a replacement overview written from the code
 | Policy | `policy/policy_layer.py` | Builds an immutable `PolicyState` snapshot for each tick from the configured schedule plus any runtime overrides. The only writer of policy state. Keeps an append-only audit log. |
 | Agent | `agents/agent.py` (Public Health), `agents/economic_agent.py` (Economic Shock) | Each agent reads the snapshot and acts; `step_all(policy_state, environment)` returns telemetry events. |
 | Environment | `environment/grid.py`, `environment/market.py` | Space / network, occupancy, which cells or sectors are open under the snapshot (`closed_quadrants`). |
-| Analytics | `analytics/telemetry.py` | `TelemetryBuffer` collects events; `Aggregator` turns them into S/I/R snapshots every `aggregate_interval` ticks. |
-| Interface | `dashboard/api_server.py` | FastAPI server in a thread of the simulation process: `GET /status`, `POST /override`, `GET /events`, `GET /health`. |
-| Dashboard | `dashboard/app.py` | Streamlit app: observe (`/status`), intervene (`/override`). |
+| Analytics | `analytics/indicators.py`, `analytics/telemetry.py` | `TelemetryBuffer` collects events; `Aggregator(indicators, buffer, interval_ticks)` computes the indicators the domain declares (`IndicatorSpec`: state counts and window mean, sum, max, min or count) every `aggregate_interval` ticks. It knows no state label or measure; Public Health and Economic Shock declare S, I and R. |
+| Interface | `dashboard/api_server.py` | FastAPI server in a thread of the simulation process: `GET /status`, `POST /override`, `GET /levers`, `GET /indicators`, `GET /events`, `GET /health`. |
+| Dashboard | `dashboard/app.py` | Streamlit app, domain-agnostic: controls drawn from `/levers`, tiles and chart from `/indicators` (one indicator charted at a time: the primary by default, a selector when there are several); observe (`/status`), intervene (`/override`). |
 | Orchestrator | `scenarios/run_scenario.py`, `scenarios/run_scenario_economic.py` | The only modules that import every layer. Run one scenario from a YAML config. |
 
 The Economic Shock domain replaces the Agent and Environment layers (`economic_agent.py`, `market.py`) and reuses the

@@ -7,7 +7,7 @@ IMPORTANT SCOPE NOTE: the framework's actual Aggregator (see
 analytics/telemetry.py) is interval-batched but single-threaded — it
 is not a separate analytics thread. This benchmark therefore compares:
 
-  Architecture A (Synchronous): full S/I/R aggregation recomputed
+  Architecture A (Synchronous): full state-indicator aggregation recomputed
   EVERY tick, in the main simulation loop.
 
   Architecture B (Decoupled/batched): events pushed to a buffer every
@@ -23,24 +23,30 @@ rather than having its claims silently widened.
 
 from typing import List, Dict, Any
 
+from analytics.telemetry import read_field
+
 
 class SynchronousAggregator:
     """
-    Architecture A. Recomputes S/I/R counts from the full agent
-    population every single tick, synchronously, inside the main loop
-    — the conventional pattern this paper's C3 contribution argues
-    against.
+    Architecture A. Recomputes the domain's state indicators from the full
+    agent population every single tick, synchronously, inside the main loop:
+    the conventional pattern the decoupled design is compared against.
+
+    v2: generic. It takes the same IndicatorSpec list as the real Aggregator
+    and counts, for each state indicator, the agents whose field equals its
+    category. Window indicators describe events, not agents, so they are not
+    computed here.
     """
 
-    def __init__(self):
+    def __init__(self, indicators):
+        self._state = [s for s in indicators if s.family == "state"]
         self.history: List[Dict[str, Any]] = []
 
     def step(self, tick: int, agents) -> None:
-        """Called every tick. Performs full aggregation work
-        regardless of whether the result will be used downstream —
-        this mirrors a synchronous architecture where rendering/KPI
-        code is unconditionally invoked from the simulation loop."""
-        counts = {"S": 0, "I": 0, "R": 0}
-        for a in agents:
-            counts[a.health_state] += 1
-        self.history.append({"tick": tick, **counts})
+        """Called every tick. Performs the full aggregation work regardless of
+        whether the result is used downstream, mirroring a synchronous
+        architecture where KPI code is invoked from the simulation loop."""
+        row: Dict[str, Any] = {"tick": tick}
+        for s in self._state:
+            row[s.name] = sum(1 for a in agents if read_field(a, s.field) == s.category)
+        self.history.append(row)

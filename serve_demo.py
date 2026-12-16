@@ -7,7 +7,7 @@ Needs: pip install fastapi uvicorn requests pyyaml streamlit plotly pandas"""
 import sys, os, time, argparse, yaml
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 from policy.policy_layer import PolicyLayer
-from domains.public_health import levers as domain_levers
+from domains.public_health import levers as domain_levers, indicators as domain_indicators
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -23,7 +23,7 @@ g, p = cfg["grid"], cfg["population"]
 policy = PolicyLayer(domain_levers(cfg), cfg)
 grid = Grid(g["width"], g["height"], g["transmission_rate"], g["recovery_rate"], g["quadrant_size"])
 pop = AgentPopulation(build_initial_agents(p["n_agents"], g["width"], g["height"], p["n_seed_infected"], seed=a.seed), seed=a.seed)
-buf = TelemetryBuffer(); agg = Aggregator(buf, interval_ticks=a.interval)
+buf = TelemetryBuffer(); agg = Aggregator(domain_indicators(cfg), buf, interval_ticks=a.interval)
 th = start_api_server_in_thread(policy, agg, host="127.0.0.1", port=8000, initial_tick=0)
 print(f"[demo] seed={a.seed} delay={a.delay}s interval={a.interval} ticks={a.ticks}. Start the dashboard: streamlit run dashboard/app.py", flush=True)
 time.sleep(1.0)

@@ -40,7 +40,7 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
-from domains.public_health import levers as domain_levers
+from domains.public_health import levers as domain_levers, indicators as domain_indicators
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -91,7 +91,7 @@ def run(config_path: str, enable_api: bool = False):
     )
     population = AgentPopulation(agents, seed=pop_cfg.get("seed"))
     buffer = TelemetryBuffer()
-    aggregator = Aggregator(buffer, interval_ticks=run_cfg.get("aggregate_interval", 10))
+    aggregator = Aggregator(domain_indicators(cfg), buffer, interval_ticks=run_cfg.get("aggregate_interval", 10))
 
     api_thread = None
     if enable_api and API_AVAILABLE:

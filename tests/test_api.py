@@ -18,8 +18,8 @@ def check(name, ok, detail=""):
 check("default bind address is 127.0.0.1 (server thread)", inspect.signature(api_server._ServerThread.__init__).parameters["host"].default == "127.0.0.1")
 check("default bind address is 127.0.0.1 (start function)", inspect.signature(api_server.start_api_server_in_thread).parameters["host"].default == "127.0.0.1")
 
-from domains.economic_shock import levers as ECON
-policy = PolicyLayer(ECON({}), {"policy_schedule": {}}); agg = Aggregator(TelemetryBuffer(), interval_ticks=5)
+from domains.economic_shock import levers as ECON, indicators as ECON_IND
+policy = PolicyLayer(ECON({}), {"policy_schedule": {}}); agg = Aggregator(ECON_IND({}), TelemetryBuffer(), interval_ticks=5)
 th = api_server.start_api_server_in_thread(policy, agg, host="127.0.0.1", port=8765)
 for _ in range(50):
     try: requests.get(B + "/health", timeout=1); break
@@ -59,6 +59,16 @@ try:
     check("closed_quadrants accepted in both formats", r.status_code == 200, r.text)
     r = requests.post(B + "/override", json={"closed_quadrants": ["nonsense"]})
     check("bad quadrant rejected with 422", r.status_code == 422, str(r.status_code))
+    # --- indicators (milestone 3) ---
+    ind = requests.get(B + "/indicators").json()["indicators"]
+    check("/indicators lists the declared indicators in order, with display hints",
+          [i["name"] for i in ind] == ["S", "I", "R"] and [i["label"] for i in ind] == ["Solvent", "Distressed", "Restructured"]
+          and all({"family", "field", "op", "category", "source", "primary"} <= set(i) for i in ind), str(ind))
+    st = requests.get(B + "/status").json()
+    check("/status carries the same indicators, and kpis keys are indicator names (plus tick once aggregated)",
+          st["indicators"] == ind and set(st["kpis"]) <= {"tick", "S", "I", "R"} and {"S", "I", "R"} <= set(st["kpis"]), str(st["kpis"]))
+    agg.collect([{"agent_id": 1, "health_state": "S"}, {"agent_id": 2, "health_state": "I"}]); agg.maybe_aggregate(35)
+    check("/status kpis follow the Aggregator's latest snapshot", requests.get(B + "/status").json()["kpis"] == {"tick": 35, "S": 1, "I": 1, "R": 0})
 finally:
     th.stop()
 print(f"\n{sum(res)}/{len(res)} passed"); sys.exit(0 if all(res) else 1)

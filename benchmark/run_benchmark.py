@@ -42,7 +42,7 @@ import statistics
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
-from domains.public_health import levers as domain_levers
+from domains.public_health import levers as domain_levers, indicators as domain_indicators
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from benchmark.sync_analytics import SynchronousAggregator
@@ -54,47 +54,21 @@ from benchmark.sync_analytics import SynchronousAggregator
 # internal locking overhead, paid every tick for no benefit, since
 # nothing in this single-process benchmark is actually multi-threaded.
 # That comparison was confounded by an implementation detail unrelated
-# to the interval-batching pattern under test. PlainListBuffer below
-# implements the IDENTICAL interval-batching logic without the
-# unnecessary lock, isolating the architectural pattern itself. See
+# to the interval-batching pattern under test. PlainListBuffer (from
+# analytics.telemetry) provides the same interface without the
+# unnecessary lock, isolating the architectural pattern itself. In v2 the
+# decoupled path runs the real Aggregator with the domain's indicators. See
 # the paper's Limitations section for how this is reported.
 
 
-class PlainListBuffer:
-    def __init__(self):
-        self._items = []
+from analytics.telemetry import Aggregator, PlainListBuffer   # v2: the real Aggregator
 
-    def push(self, e) -> None:
-        self._items.append(e)
-
-    def drain(self) -> list:
-        out = self._items
-        self._items = []
-        return out
-
-
-class PlainAggregator:
-    def __init__(self, interval_ticks: int = 10):
-        self.interval_ticks = interval_ticks
-        self._pending: list = []
-
-    def collect(self, events: list) -> None:
-        self._pending.extend(events)
-
-    def maybe_aggregate(self, tick: int):
-        if tick % self.interval_ticks != 0 or not self._pending:
-            return None
-        counts = {"S": 0, "I": 0, "R": 0}
-        latest_by_agent = {}
-        for e in self._pending:
-            latest_by_agent[e.agent_id] = e
-        for e in latest_by_agent.values():
-            counts[e.health_state] += 1
-        self._pending = []
-        return {"tick": tick, **counts}
 
 # ---- Benchmark configuration ----
 POPULATION_SIZES = [100, 500, 1000, 5000, 10000]
+# The CW2026 results (Table VII) are in benchmark/outputs/benchmark_results.csv
+# and are never overwritten. v2 runs write to OUT_PATH.
+OUT_PATH = "benchmark/outputs/benchmark_results_v2.csv"
 N_TICKS = 100
 N_TRIALS = 5
 TARGET_DENSITY = 150 / 400   # matches S1-S3 case study density
@@ -129,7 +103,7 @@ def build_world(n_agents: int, seed: int):
 def run_synchronous(n_agents: int, seed: int) -> float:
     grid, agents, policy = build_world(n_agents, seed)
     population = AgentPopulation(agents, seed=seed)
-    sync_agg = SynchronousAggregator()
+    sync_agg = SynchronousAggregator(domain_indicators({}))
 
     t0 = time.perf_counter()
     for tick in range(N_TICKS):
@@ -145,7 +119,7 @@ def run_decoupled(n_agents: int, seed: int) -> float:
     grid, agents, policy = build_world(n_agents, seed)
     population = AgentPopulation(agents, seed=seed)
     buffer = PlainListBuffer()
-    aggregator = PlainAggregator(interval_ticks=AGGREGATE_INTERVAL)
+    aggregator = Aggregator(domain_indicators({}), buffer, interval_ticks=AGGREGATE_INTERVAL)
 
     t0 = time.perf_counter()
     for tick in range(N_TICKS):
@@ -161,6 +135,9 @@ def run_decoupled(n_agents: int, seed: int) -> float:
 
 
 def main():
+    global POPULATION_SIZES, N_TRIALS, OUT_PATH
+    if "--smoke" in sys.argv:          # quick check that both paths run
+        POPULATION_SIZES, N_TRIALS, OUT_PATH = [100, 500], 2, "benchmark/outputs/benchmark_smoke.csv"
     results = []
     print(f"{'N':>8} | {'Sync mean (s)':>14} | {'Sync std':>9} | "
           f"{'Decoupled mean (s)':>19} | {'Decoupled std':>14} | {'Speedup':>8}")
@@ -194,7 +171,7 @@ def main():
         })
 
     os.makedirs("benchmark/outputs", exist_ok=True)
-    out_path = "benchmark/outputs/benchmark_results.csv"
+    out_path = OUT_PATH
     with open(out_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(results[0].keys()))
         writer.writeheader()

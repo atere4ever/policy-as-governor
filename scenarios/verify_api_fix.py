@@ -19,7 +19,7 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from policy.policy_layer import PolicyLayer
-from domains.public_health import levers as domain_levers
+from domains.public_health import levers as domain_levers, indicators as domain_indicators
 from agents.agent import AgentPopulation, build_initial_agents
 from environment.grid import Grid
 from analytics.telemetry import TelemetryBuffer, Aggregator
@@ -33,7 +33,7 @@ grid = Grid(width=20, height=20, transmission_rate=0.45, recovery_rate=0.04, qua
 agents = build_initial_agents(n_agents=150, grid_width=20, grid_height=20, n_seed_infected=5, seed=42)
 population = AgentPopulation(agents, seed=42)
 buffer = TelemetryBuffer()
-aggregator = Aggregator(buffer, interval_ticks=5)
+aggregator = Aggregator(domain_indicators({}), buffer, interval_ticks=5)
 
 api_thread = start_api_server_in_thread(policy, aggregator, initial_tick=0)
 print("[VERIFY] API thread started, beginning slow tick loop...", flush=True)

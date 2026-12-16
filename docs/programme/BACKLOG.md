@@ -24,22 +24,22 @@ Gate: `tests/run_all.py` green; `tests/equivalence_vs_v1.py` 210/210 identical; 
 | B-206 | Tests wired into the suite | `run_all.py` runs every test file, including `test_policy_v2.py` and `test_policy_reference.py` | Done |
 | B-207 | CI | `.github/workflows/tests.yml` runs the suite and the v1.0.0 equivalence job on every push | Done (CI run 49892498677 green) |
 
-## M3 v2 Analytics layer and generic dashboard (Ready)
+## M3 v2 Analytics layer and generic dashboard (Done pending commit, 2026-12-16)
 
 Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 210 runs; `analytics/` and `dashboard/app.py` pass the domain-literal search.
 
 | ID | Item | Acceptance criteria | Status |
 |---|---|---|---|
-| B-301 | `IndicatorSpec` | State and window families; `source` agents or environment; a malformed spec cannot be built | Ready |
-| B-302 | Generic `Aggregator(indicators, ...)` | Field read as attribute, then mapping key; state carry-over across intervals; window indicators only where the field is present; null when absent (DEC-005); no state names in `analytics/` | Ready |
-| B-303 | Domain indicator declarations | Public Health S, I, R and Economic Shock state counts reproduce the v1 snapshots exactly | Ready |
-| B-304 | Snapshot equivalence test | Every Aggregator snapshot at every interval equal to v1 for all 210 runs | Ready |
-| B-305 | `/status` and `/indicators` serve declared indicators | Indicator schema listed; snapshot keys are indicator names plus `tick` | Ready |
-| B-306 | Generic `dashboard/app.py` | Controls drawn from `/levers`, charts from indicators; no lever or state names in the file | Ready |
-| B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py`; the safety-net word `queue` is narrowed (for example to `queue_length`) so Python's `queue` module in `analytics/telemetry.py` is not flagged, and the change is recorded as a decision | Ready |
-| B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Ready |
+| B-301 | `IndicatorSpec` | State and window families; `source` agents or environment; a malformed spec cannot be built | Done |
+| B-302 | Generic `Aggregator(indicators, buffer, interval_ticks)` | Indicators first (DEC-021); field read as attribute, then mapping key; state carry-over across intervals; window indicators only where the field is present; null for mean and max, 0 for sum and count when absent (DEC-016); no state names in `analytics/` | Done |
+| B-303 | Domain indicator declarations | Public Health S, I, R and Economic Shock state counts reproduce the v1 snapshots exactly | Done |
+| B-304 | Snapshot equivalence test | Every Aggregator snapshot at every interval equal to v1 for all 210 runs | Done |
+| B-305 | `/status` and `/indicators` serve declared indicators | Indicator schema listed; snapshot keys are indicator names plus `tick` | Done |
+| B-306 | Generic `dashboard/app.py` | Controls drawn from `/levers`, tiles from indicators, one chart with a selector and a `primary` default (DEC-022); no lever or state names in the file; checked in a real browser (EVD-018) | Done |
+| B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py`; the safety-net word `queue` is narrowed (DEC-015) | Done |
+| B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Done (the benchmark now uses the real Aggregator, not a local mirror; its H3 numbers are re-run in M7, EVD-012) |
 
-## M4 v1 equivalence (Ready after M3)
+## M4 v1 equivalence (Ready)
 
 Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from the v1.0.0 tag.
 

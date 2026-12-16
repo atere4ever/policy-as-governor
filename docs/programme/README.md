@@ -10,7 +10,7 @@ stays at v1.0.0 until v2.0.0 is released (decision DEC-011).
 | Design spec | Private spec doc ("Policy-as-Governor v2: domain-agnostic contract design spec") | Changes are reviewed and recorded as decisions |
 | Backlog | `BACKLOG.md` | Every item has acceptance criteria; an item closes only when they are met |
 | Milestone gates | `BACKLOG.md`, milestone headers | A milestone closes only when every item is done and its gate tests pass in CI |
-| Regression and equivalence tests | `tests/`, run by `.github/workflows/tests.yml` | Every push runs `tests/run_all.py` and the 210-run v1.0.0 equivalence check |
+| Regression and equivalence tests | `tests/`, run by `.github/workflows/tests.yml` | Every push runs `tests/run_all.py` and the v1.0.0 equivalence check (210 runs; 420 with the Aggregator attached) |
 | Decision log | `DECISIONS.md` | Append-only; a changed decision is a new entry that supersedes the old one |
 | Evidence register | `EVIDENCE.md` | Every claim the journal paper will make points to a test, an output and a commit |
 | QA and assurance register | `QA_REGISTER.md` | Every component and output the claims rest on is verified or reviewed before it is relied on; v2.0.0 is not tagged while any row is open |

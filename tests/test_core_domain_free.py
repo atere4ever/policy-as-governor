@@ -3,20 +3,22 @@
 Forbidden words come from three places, so that a new domain is covered the
 moment it is added, without anyone remembering to edit this file:
 
-  1. DERIVED: every lever name (`LeverSpec("name", ...)`), every config key a
-     domain reads (`cfg["key"]`, `cfg.get("key")`), and the name of every module
-     under `domains/` (so `urban_mobility.py` forbids `urban_mobility`).
+  1. DERIVED: every lever name (`LeverSpec("name", ...)`), every indicator name
+     and event field (`IndicatorSpec("name", family, "field", ...)`), every
+     config key a domain reads (`cfg["key"]`, `cfg.get("key")`), and the name of
+     every module under `domains/` (so `urban_mobility.py` forbids
+     `urban_mobility`). Names shorter than three characters (the S, I and R
+     indicators) are covered by the quoted baseline patterns instead.
   2. BASELINE: the v1 state labels and contagion vocabulary.
   3. SAFETY NET: Urban Mobility vocabulary, listed before that domain exists so
      the check is already armed when it is added.
 
-Milestone 2 covers policy/ and dashboard/api_server.py; analytics/ and
-dashboard/app.py are added when milestone 3 makes them generic.
+The core is policy/, analytics/, dashboard/api_server.py and dashboard/app.py (decision DEC-003).
 Run from the repository root:  python tests/test_core_domain_free.py"""
 import ast, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CORE = ["policy", os.path.join("dashboard", "api_server.py")]
+CORE = ["policy", "analytics", os.path.join("dashboard", "api_server.py"), os.path.join("dashboard", "app.py")]
 # Words that name the domain-independent contract itself are never forbidden,
 # even if a domain happens to reuse them.
 ALLOWED = {"tick", "name", "kind", "default", "lo", "hi", "choices", "doc", "values", "float", "int", "bool",
@@ -24,7 +26,8 @@ ALLOWED = {"tick", "name", "kind", "default", "lo", "hi", "choices", "doc", "val
            "width", "height"}
 BASELINE = [r'"S"', r'"I"', r'"R"', r"'S'", r"'I'", r"'R'", r"\bhealth_state\b", r"\bquadrants?\b",
             r"\binfect\w*", r"\bsusceptible\b", r"\brecovered\b"]
-SAFETY_NET = [r"\btrips?\b", r"\bqueues?\b", r"\btransit\b", r"\bcongestion\w*", r"\bcommut\w*",
+# `queue` alone is not forbidden: Python's queue module backs the telemetry buffer (DEC-015).
+SAFETY_NET = [r"\btrips?\b", r"\bqueue_length\b", r"\bqueued_\w+", r"\btransit_queue\w*", r"\btransit\b", r"\bcongestion\w*", r"\bcommut\w*",
               r"\bbridges?\b", r"\brivers?\b", r"\btoll\w*", r"\boffpeak\w*", r"\bclosed_zones\b",
               r"\bzones?\b", r"\bmode_share\b", r"\bvalue_of_time\b"]
 
@@ -44,11 +47,19 @@ def derive():
                 fname = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""
                 if fname == "LeverSpec" and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
                     found[n.args[0].value] = f"lever in domains/{fn}"
+                if fname == "IndicatorSpec":
+                    kw = {k.arg: k.value for k in n.keywords}
+                    for node in ([n.args[0]] if n.args else []) + ([kw["name"]] if "name" in kw else []):
+                        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                            found[node.value] = f"indicator in domains/{fn}"
+                    fld = n.args[2] if len(n.args) > 2 else kw.get("field")
+                    if isinstance(fld, ast.Constant) and isinstance(fld.value, str):
+                        found[fld.value] = f"event field in domains/{fn}"
                 if fname == "get" and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
                     found[n.args[0].value] = f"config key in domains/{fn}"
             if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
                 found[n.slice.value] = f"config key in domains/{fn}"
-    return {k: v for k, v in found.items() if k not in ALLOWED and re.fullmatch(r"\w+", k)}
+    return {k: v for k, v in found.items() if k not in ALLOWED and len(k) >= 3 and re.fullmatch(r"\w+", k)}
 
 
 def core_files():
@@ -81,6 +92,6 @@ if __name__ == "__main__":
     print(("PASS " if ok else "FAIL ") + f"no domain literals in {', '.join(CORE)}")
     for h in hits: print("   ", h)
     # Guard: a broken derivation would silently forbid nothing.
-    guard = len(derived) >= 5 and {"closed_quadrants", "campaign_intensity", "resource_multiplier"} <= set(derived)
+    guard = len(derived) >= 5 and {"closed_quadrants", "campaign_intensity", "resource_multiplier", "health_state"} <= set(derived)
     print(("PASS " if guard else "FAIL ") + f"derivation found {len(derived)} domain words (levers, config keys, module names)")
     print(f"\n{int(ok) + int(guard)}/2 passed"); sys.exit(0 if ok and guard else 1)

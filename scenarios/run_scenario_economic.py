@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 # --- UNCHANGED core imports (byte-identical files; see diff in README) ---
 from policy.policy_layer import PolicyLayer
-from domains.economic_shock import levers as domain_levers
+from domains.economic_shock import levers as domain_levers, indicators as domain_indicators
 from analytics.telemetry import TelemetryBuffer, Aggregator
 
 # --- Domain-specific imports (the only thing that differs from run_scenario.py) ---
@@ -62,7 +62,7 @@ def run(config_path: str):
     )
     population = FirmPopulation(firms, seed=pop_cfg.get("seed"))
     buffer = TelemetryBuffer()   # <-- unchanged core class
-    aggregator = Aggregator(buffer, interval_ticks=run_cfg.get("aggregate_interval", 10))
+    aggregator = Aggregator(domain_indicators(cfg), buffer, interval_ticks=run_cfg.get("aggregate_interval", 10))
 
     history = []
     n_ticks = run_cfg["n_ticks"]

@@ -65,6 +65,7 @@ class StatusResponse(BaseModel):
     kpis: Dict[str, Any]
     policy: Dict[str, Any]
     levers: List[Dict[str, Any]] = []
+    indicators: List[Dict[str, Any]] = []
     tick: int
 
 
@@ -173,12 +174,14 @@ async def get_status():
     policy_dict = _policy_layer.state_dict(policy_state)
 
     # Aggregator.latest_metrics is a property that returns the last
-    # computed snapshot — added to Aggregator to support this API.
+    # computed snapshot: indicator names (as the domain declared them) plus tick.
     kpis = _aggregator.latest_metrics
+    describe = getattr(_aggregator, "describe_indicators", None)
 
     logger.debug(f"[API] Status: tick={_current_tick}, kpis={kpis}")
     return {"kpis": kpis, "policy": policy_dict,
-            "levers": _policy_layer.describe_levers(), "tick": _current_tick}
+            "levers": _policy_layer.describe_levers(),
+            "indicators": describe() if describe else [], "tick": _current_tick}
 
 
 @app.post("/override")
@@ -249,6 +252,17 @@ async def get_levers():
     return {"levers": _policy_layer.describe_levers()}
 
 
+@app.get("/indicators")
+async def get_indicators():
+    """The domain's declared indicators: name, family, field, operation and display hints."""
+    if _aggregator is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Simulation not initialised. Call initialise_api() first."
+        )
+    return {"indicators": _aggregator.describe_indicators()}
+
+
 @app.get("/events")
 async def get_events():
     """
@@ -284,6 +298,8 @@ async def root():
         "docs": "/docs",
         "endpoints": {
             "GET /status":    "Observe current KPIs and policy state",
+            "GET /levers":    "The domain's declared levers",
+            "GET /indicators": "The domain's declared indicators",
             "POST /override": "Intervene by injecting policy overrides",
             "GET /events":    "Audit trail of policy events",
             "GET /health":    "Server health check",
