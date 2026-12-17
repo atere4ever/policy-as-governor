@@ -83,12 +83,21 @@ Gate: EVD-009 to EVD-012 verified.
 |---|---|---|---|
 | B-701 | H2 in a third domain | A live override in a running Urban Mobility simulation, recorded; automated checks that it equals the scheduled intervention and that refusals change nothing (EVD-011, DEC-039) | Done at a50ddce (CI run 49992225015): `record_run_mobility.py`, `tests/test_mobility_live_override.py`, `demo/real_run_mobility_seed1000.jsonl` |
 | B-702 | H5: no change to the shared core | Empty `git diff` of the shared core between the commit before Urban Mobility and the commit that adds it, with the domain-literal test, and all three domains running from one commit (EVD-009) | Done at a50ddce: `tests/test_h5_core_unchanged.py`, passed on the repository's own history in CI run 49992225015. Hardened in rev22 (untracked files, worktrees, the release tag; `tests/test_h5_selftest.py`), committed at b977109 |
-| B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Done, uncommitted: v1.0.0 and v2 timed together (DEC-041), `benchmark/h3_v2_vs_v1.py`; one quiet run and one noisy run, with the noise report added in rev22 (DEC-042); committed at b977109 |
-| B-704 | H3 on a second machine | Run `benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout> --label windows` on the programme owner's machine with other applications closed (12 trials, DEC-042); the sizes marked quiet are read, the others are not | Done, inconclusive: run on 17 Dec, noisy at every size (synchronous time varying by 3.1% to 30.4%), so no size is read (EVD-012) |
+| B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Done at b977109: v1.0.0 and v2 timed together (DEC-041), `benchmark/h3_v2_vs_v1.py`; one quiet run and one noisy run, with the noise report added in rev22 (DEC-042) |
+| B-704 | H3 on a second machine | Run `benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout> --label windows` on the programme owner's machine with other applications closed (12 trials, DEC-042); the sizes marked quiet are read, the others are not | Done, inconclusive: run on 17 Dec, noisy at every size (synchronous time varying by 3.0% to 30.4%), so no size is read (EVD-012) |
 
-## M8 Release (Ready)
+## M8 Release (In progress, 2026-12-17)
 
 Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or recorded as a decision); v2.0.0 tagged; public repository updated from the private one; new Figshare version; `PROVENANCE.md` updated; `docs/programme/` reviewed before publishing.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-801 | Conditions disposed of | Every "Assured with conditions" row accepted or resolved, row by row, in `RELEASE_CONDITIONS.md`, ratified by the programme owner; DEC-044 Agreed | Done: ratified 17 Dec, every row as proposed; DEC-044 Agreed; R1, R2 and R4 done; R2 and the release date re-checked by `--release`; R3 at the release commit |
+| B-802 | Pre-publication review | Tracked files, screenshots and registers checked for anything not fit to publish; approved by the programme owner (DEC-046) | Done (EVD-027, at 14222bd, with the release files re-checked); approval given by committing |
+| B-803 | Release documents | README for v2, `CHANGELOG.md`, `PROVENANCE.md` v2 section, `CITATION.cff` version and DOI | Done, uncommitted |
+| B-804 | Tag and publish | `v2.0.0` tagged, the same day, on a commit where `tests/run_all.py` (R3, Windows) and `tests/test_registers.py --release` pass and CI is green; history and tags pushed to the public repository (DEC-045); CI green there; GitHub release created | Not started |
+| B-805 | Figshare version | A new version under DOI 10.6084/m9.figshare.35326270 with the v2.0.0 release archive | Not started |
+| B-806 | Release recorded | The release commit, the public CI run and the Figshare version DOI recorded in the registers | Not started |
 
 ## After v2.0.0
 

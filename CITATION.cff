@@ -1,7 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "Policy-as-Governor: code accompanying CW2026 paper 4484"
+title: "Policy-as-Governor: code accompanying CW2026 paper 4484, with the v2 domain-agnostic contract"
 type: software
+version: "2.0.0"
+date-released: "2026-12-17"
+doi: "10.6084/m9.figshare.35326270"
 authors:
   - family-names: Atere
     given-names: Oluwashina

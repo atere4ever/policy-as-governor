@@ -163,9 +163,32 @@ if RELEASE:
     for r in dec:
         if r["Status"] == "Open": p.append(f"{r['ID']} is Open")
     check("RELEASE: all evidence Verified with a commit, all assurance done, no open decision", p)
+    # A condition is accepted only by a recorded decision that the row cites (QA release rule).
+    decided = {r["ID"] for r in dec if r["Status"] == "Agreed"}
+    u = []
     for r in qa:
         if r["Status"] == "Assured with conditions":
-            print(f"    condition to resolve or record as a decision: {r['ID']}: {r['Residual risk']}")
+            cited = set(re.findall(r"DEC-\d{3}", r["Residual risk"])) & decided
+            if not cited:
+                u.append(f"{r['ID']}: condition with no agreed decision cited: {r['Residual risk'][:120]}")
+    check("RELEASE: every condition is accepted or resolved by an agreed decision cited in its row", u)
+    # R2 (QA-006): the CW2026 analysis is unchanged from v1.0.0, committed or not; and the release date (DEC-044).
+    import datetime, subprocess
+    def git(*a):
+        return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
+    g = []
+    if git("rev-parse", "--verify", "--quiet", "refs/tags/v1.0.0^{commit}").returncode:
+        g.append("no v1.0.0 tag in this checkout, so R2 cannot be checked (a release is made from a git checkout)")
+    else:
+        d = git("diff", "--name-only", "v1.0.0", "--", "replication/analyse.py").stdout.split()
+        if d: g.append("replication/analyse.py differs from v1.0.0 (QA-006, R2)")
+    check("RELEASE: the CW2026 analysis code is unchanged from v1.0.0 (R2)", g)
+    cff = open(os.path.join(ROOT, "CITATION.cff"), encoding="utf-8").read()
+    m = re.search(r'^date-released:\s*"?(\d{4}-\d{2}-\d{2})"?', cff, re.M)
+    t = git("for-each-ref", "--format=%(creatordate:short)", "refs/tags/v2.0.0")   # the tag's own date
+    want = t.stdout.strip() if t.returncode == 0 and t.stdout.strip() else datetime.date.today().isoformat()
+    check(f"RELEASE: CITATION.cff date-released is the release date ({want})",
+          [] if m and m.group(1) == want else [f"date-released is {m.group(1) if m else 'missing'}; set it to {want}"])
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)
