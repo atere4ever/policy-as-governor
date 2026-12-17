@@ -1,0 +1,4 @@
+# The commit tagged m5-freeze: the Urban Mobility evaluation plan, frozen before any
+# intervention run (DEC-036). Recorded in the M5 close-out, after the tag existed.
+# The intervention runner requires the tag to still point at this commit.
+88555a6b00716677ba79d82b182e3084bc7c3216
