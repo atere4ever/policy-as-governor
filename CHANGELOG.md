@@ -2,6 +2,8 @@
 
 ## v2.0.0 (17 December 2026)
 
+Tagged on commit fb9f206; archived as version 2 of DOI 10.6084/m9.figshare.35326270.
+
 A domain-agnostic governing contract, the v1 results reproduced on it, and a third domain.
 
 - **Contract.** A domain declares its levers (`LeverSpec`: float, int, bool, choice, cells; with ranges) and its

@@ -86,7 +86,7 @@ Gate: EVD-009 to EVD-012 verified.
 | B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Done at b977109: v1.0.0 and v2 timed together (DEC-041), `benchmark/h3_v2_vs_v1.py`; one quiet run and one noisy run, with the noise report added in rev22 (DEC-042) |
 | B-704 | H3 on a second machine | Run `benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout> --label windows` on the programme owner's machine with other applications closed (12 trials, DEC-042); the sizes marked quiet are read, the others are not | Done, inconclusive: run on 17 Dec, noisy at every size (synchronous time varying by 3.0% to 30.4%), so no size is read (EVD-012) |
 
-## M8 Release (In progress, 2026-12-17)
+## M8 Release (Done, 2026-12-17; v2.0.0 at fb9f206)
 
 Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or recorded as a decision); v2.0.0 tagged; public repository updated from the private one; new Figshare version; `PROVENANCE.md` updated; `docs/programme/` reviewed before publishing.
 
@@ -95,12 +95,13 @@ Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or reco
 | B-801 | Conditions disposed of | Every "Assured with conditions" row accepted or resolved, row by row, in `RELEASE_CONDITIONS.md`, ratified by the programme owner; DEC-044 Agreed | Done: ratified 17 Dec, every row as proposed; DEC-044 Agreed; R1, R2 and R4 done; R2 and the release date re-checked by `--release`; R3 at the release commit |
 | B-802 | Pre-publication review | Tracked files, screenshots and registers checked for anything not fit to publish; approved by the programme owner (DEC-046) | Done (EVD-027, at 14222bd, with the release files re-checked); approval given by committing |
 | B-803 | Release documents | README for v2, `CHANGELOG.md`, `PROVENANCE.md` v2 section, `CITATION.cff` version and DOI | Done, uncommitted |
-| B-804 | Tag and publish | `v2.0.0` tagged, the same day, on a commit where `tests/run_all.py` (R3, Windows) and `tests/test_registers.py --release` pass and CI is green; history and tags pushed to the public repository (DEC-045); CI green there; GitHub release created | Not started |
-| B-805 | Figshare version | A new version under DOI 10.6084/m9.figshare.35326270 with the v2.0.0 release archive | Not started |
-| B-806 | Release recorded | The release commit, the public CI run and the Figshare version DOI recorded in the registers | Not started |
+| B-804 | Tag and publish | `v2.0.0` tagged, the same day, on a commit where `tests/run_all.py` (R3, Windows) and `tests/test_registers.py --release` pass and CI is green; history and tags pushed to the public repository (DEC-045); CI green there; GitHub release created | Done: `v2.0.0` tagged on fb9f206 after `tests/run_all.py` passed on Windows at that commit (R3) and `--release` passed 12 of 12; the public `main` fast-forwarded from 52b1b4f (v1.0.0) to fb9f206 with the tags `m5-freeze` and `v2.0.0`; public CI green on `main` (run 50010356467), on `v2.0.0` (run 50010358386) and on `m5-freeze` (run 50010356141); GitHub release v2.0.0 created |
+| B-805 | Figshare version | A new version under DOI 10.6084/m9.figshare.35326270 with the v2.0.0 release archive | Done: version 2 of the item, posted 2026-12-17 11:23. It holds two archives: `policy-as-governor-publish.zip` (v1.0.0, carried over from version 1) and `policy-as-governor-main.zip` (the `main` branch at fb9f206, identical in content to the v2.0.0 tag). The item DOI resolves to the latest version |
+| B-806 | Release recorded | The release commit, the public CI run and the Figshare version DOI recorded in the registers | Done (this record) |
 
 ## After v2.0.0
 
 | ID | Item | Acceptance criteria | Status |
 |---|---|---|---|
 | B-901 | Shiny for Python dashboard (DEC-040) | `dashboard/shiny_app.py`, a second client of the same API beside the Streamlit dashboard: controls from `/levers`, tiles and chart from `/indicators`, live override; works for all three domains; adds no change to the shared core (the H5 check stays green) | Not started |
+| B-902 | Figshare file names (optional) | A later version holding only the v2.0.0 release archive under its tag name (`policy-as-governor-2.0.0.zip`), with a description saying which version holds which release | Not started |
