@@ -39,7 +39,7 @@ Gate: suite green; v1 Aggregator snapshots reproduced at every interval for all 
 | B-307 | Extend the domain-literal test | Covers `analytics/` and `dashboard/app.py`; the safety-net word `queue` is narrowed (DEC-015) | Done |
 | B-308 | Benchmark and demo scripts updated | `benchmark/`, `record_run.py`, `serve_demo.py` run on the v2 Aggregator | Done (the benchmark now uses the real Aggregator, not a local mirror; its H3 numbers are re-run in M7, EVD-012) |
 
-## M4 v1 equivalence (Done, 2026-12-16; commit 3e417a1, CI run 49929846486 green)
+## M4 v1 equivalence (Done, 2026-12-16; the work at 3e417a1, CI run 49929846486 green; the close-out at 7fc3b6b, CI run 49931177749 green)
 
 Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from the v1.0.0 tag.
 
@@ -75,18 +75,18 @@ Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 | B-603 | Reproduction | The same results on a second platform | Done: agreed to the printed precision on Windows and Linux; the freeze guard ran on Windows only (EVD-025) |
 | B-604 | Unexpected direction explained, labelled exploratory | M3's rise in car trip time examined (leg split and learned expectations) without changing the plan | Done (DEC-038, EVD-026) |
 
-## M7 Cross-domain checks (Done pending commit, 2026-12-17)
+## M7 Cross-domain checks (Done, 2026-12-17; commit b977109, CI run 49999598046 green)
 
 Gate: EVD-009 to EVD-012 verified.
 
 | ID | Item | Acceptance criteria | Status |
 |---|---|---|---|
 | B-701 | H2 in a third domain | A live override in a running Urban Mobility simulation, recorded; automated checks that it equals the scheduled intervention and that refusals change nothing (EVD-011, DEC-039) | Done at a50ddce (CI run 49992225015): `record_run_mobility.py`, `tests/test_mobility_live_override.py`, `demo/real_run_mobility_seed1000.jsonl` |
-| B-702 | H5: no change to the shared core | Empty `git diff` of the shared core between the commit before Urban Mobility and the commit that adds it, with the domain-literal test, and all three domains running from one commit (EVD-009) | Done at a50ddce: `tests/test_h5_core_unchanged.py`, passed on the repository's own history in CI run 49992225015. Hardened in rev22 (untracked files, worktrees, the release tag; `tests/test_h5_selftest.py`), uncommitted |
-| B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Done, uncommitted: v1.0.0 and v2 timed together (DEC-041), `benchmark/h3_v2_vs_v1.py`; one quiet run and one noisy run, with the noise report added in rev22 (DEC-042) |
-| B-704 | H3 on a second machine | Run `benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout> --label windows` on the programme owner's machine with other applications closed (12 trials, DEC-042); the sizes marked quiet are read, the others are not | Not started |
+| B-702 | H5: no change to the shared core | Empty `git diff` of the shared core between the commit before Urban Mobility and the commit that adds it, with the domain-literal test, and all three domains running from one commit (EVD-009) | Done at a50ddce: `tests/test_h5_core_unchanged.py`, passed on the repository's own history in CI run 49992225015. Hardened in rev22 (untracked files, worktrees, the release tag; `tests/test_h5_selftest.py`), committed at b977109 |
+| B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Done, uncommitted: v1.0.0 and v2 timed together (DEC-041), `benchmark/h3_v2_vs_v1.py`; one quiet run and one noisy run, with the noise report added in rev22 (DEC-042); committed at b977109 |
+| B-704 | H3 on a second machine | Run `benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout> --label windows` on the programme owner's machine with other applications closed (12 trials, DEC-042); the sizes marked quiet are read, the others are not | Done, inconclusive: run on 17 Dec, noisy at every size (synchronous time varying by 3.1% to 30.4%), so no size is read (EVD-012) |
 
-## M8 Release (Blocked by M7)
+## M8 Release (Ready)
 
 Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or recorded as a decision); v2.0.0 tagged; public repository updated from the private one; new Figshare version; `PROVENANCE.md` updated; `docs/programme/` reviewed before publishing.
 
