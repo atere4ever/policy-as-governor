@@ -64,7 +64,7 @@ Gate: sanity criteria met; parameters, lever settings and expected directions fr
 | B-505 | Mobility levers and indicators | Four levers; state and window indicators, including `trips_failed` and peak queue | Done: `domains/urban_mobility.py`; the shared core unchanged (DEC-037) |
 | B-506 | Sanity criteria and freeze | No gridlock; most trips complete in a cycle; minimum completed trips set; config hash committed | Done: criteria fixed first (DEC-034), met on 30 calibration and 30 experiment seeds (EVD-023); freeze manifest over 19 files, including the shared core and the expected directions, and the `m5-freeze` tag check (DEC-036, EVD-024); the hash is committed with this milestone, the commit is tagged `m5-freeze`, and the close-out records the tagged commit in `config/mobility/FREEZE.commit` |
 
-## M6 Mobility experiments (Done pending commit, 2026-12-17)
+## M6 Mobility experiments (Done, 2026-12-17; results committed at 06f9b8b, CI run 49985627681 green; wording and exploratory table at 18373bc)
 
 Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 
@@ -75,9 +75,15 @@ Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 | B-603 | Reproduction | The same results on a second platform | Done: agreed to the printed precision on Windows and Linux; the freeze guard ran on Windows only (EVD-025) |
 | B-604 | Unexpected direction explained, labelled exploratory | M3's rise in car trip time examined (leg split and learned expectations) without changing the plan | Done (DEC-038, EVD-026) |
 
-## M7 Cross-domain checks (Ready once M6 is committed)
+## M7 Cross-domain checks (In progress, 2026-12-17)
 
 Gate: EVD-009 to EVD-012 verified.
+
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-701 | H2 in a third domain | A live override in a running Urban Mobility simulation, recorded; automated checks that it equals the scheduled intervention and that refusals change nothing (EVD-011, DEC-039) | Done, uncommitted: `record_run_mobility.py`, `tests/test_mobility_live_override.py`, `demo/real_run_mobility_seed1000.jsonl` |
+| B-702 | H5: no change to the shared core | Empty `git diff` of the shared core between the commit before Urban Mobility and the commit that adds it, with the domain-literal test, and all three domains running from one commit (EVD-009) | Done, uncommitted: `tests/test_h5_core_unchanged.py`, run in CI with full history; confirmed on the real history by the first such run |
+| B-703 | H3 on v2 | The decoupling benchmark re-run on v2 against the DEC-025 comparator (EVD-012) | Not started |
 
 ## M8 Release (Blocked by M7)
 

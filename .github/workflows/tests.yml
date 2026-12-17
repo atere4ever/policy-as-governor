@@ -5,7 +5,9 @@ name: tests
 # 210 replication runs against the v1.0.0 release and requires them
 # to be identical (decision DEC-002, evidence EVD-002), then regenerates every
 # output file in both trees and compares bytes, audit logs and the seed-16 demo
-# replay (M4; decision DEC-026, evidence EVD-019 to EVD-021).
+# replay (M4; decision DEC-026, evidence EVD-019 to EVD-021). The suite job checks
+# out the full history so the H5 check can compare the shared core across the
+# commit that added Urban Mobility (M7, evidence EVD-009).
 on:
   push:
   pull_request:
@@ -15,11 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history and tags: the H5 check compares the core across m5-freeze (EVD-009)
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python tests/run_all.py
+        env:
+          REQUIRE_GIT: "1"        # in CI a missing history or tag fails the H5 check instead of skipping it
 
   equivalence-vs-v1:
     runs-on: ubuntu-latest
