@@ -14,11 +14,13 @@ moment it is added, without anyone remembering to edit this file:
      the check is already armed when it is added.
 
 The core is policy/, analytics/, dashboard/api_server.py and dashboard/app.py (decision DEC-003).
+The second dashboard client, dashboard/shiny_app.py (DEC-040), is outside the core but is held to the same rule.
 Run from the repository root:  python tests/test_core_domain_free.py"""
 import ast, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CORE = ["policy", "analytics", os.path.join("dashboard", "api_server.py"), os.path.join("dashboard", "app.py")]
+CLIENTS = [os.path.join("dashboard", "shiny_app.py")]       # clients of the API: not core, but domain-free too
 # Words that name the domain-independent contract itself are never forbidden,
 # even if a domain happens to reuse them.
 ALLOWED = {"tick", "name", "kind", "default", "lo", "hi", "choices", "doc", "values", "float", "int", "bool",
@@ -94,4 +96,8 @@ if __name__ == "__main__":
     # Guard: a broken derivation would silently forbid nothing.
     guard = len(derived) >= 5 and {"closed_quadrants", "campaign_intensity", "resource_multiplier", "health_state"} <= set(derived)
     print(("PASS " if guard else "FAIL ") + f"derivation found {len(derived)} domain words (levers, config keys, module names)")
-    print(f"\n{int(ok) + int(guard)}/2 passed"); sys.exit(0 if ok and guard else 1)
+    client_hits = scan([os.path.join(ROOT, c) for c in CLIENTS if os.path.exists(os.path.join(ROOT, c))], patterns)
+    cok = not client_hits
+    print(("PASS " if cok else "FAIL ") + f"no domain literals in {', '.join(CLIENTS)}")
+    for h in client_hits: print("   ", h)
+    print(f"\n{int(ok) + int(guard) + int(cok)}/3 passed"); sys.exit(0 if ok and guard and cok else 1)

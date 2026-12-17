@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Shiny for Python dashboard** (`dashboard/shiny_app.py`). A second client of the same API, beside the Streamlit
+  dashboard, which it does not replace: controls from `GET /levers`, tiles and chart from `GET /indicators`, live
+  override. It names no domain concept and changes nothing in the shared core. It sends only the levers the operator
+  moved on that page, so two pages on one run cannot undo each other's overrides, and it redraws its controls when a
+  run with other levers starts. Checked on all three domains, in unit tests against the real API and in a real
+  browser against live runs (`docs/programme/` EVD-028).
+
 ## v2.0.0 (17 December 2026)
 
 Tagged on commit fb9f206; archived as version 2 of DOI 10.6084/m9.figshare.35326270.

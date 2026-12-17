@@ -23,6 +23,7 @@ What changed in v2, and the evidence for each claim, is in `CHANGELOG.md`, `PROV
 policy/        Policy layer: LeverSpec, PolicyState snapshot, overrides, refusals, audit log    (shared core)
 analytics/     IndicatorSpec, telemetry buffer, interval-batched Aggregator                     (shared core)
 dashboard/     api_server.py (/levers /indicators /status /override /events), app.py (Streamlit) (shared core)
+               shiny_app.py (Shiny for Python: a second client of the same API; not core)
 domains/       Domain declarations: public_health.py, economic_shock.py, urban_mobility.py
 agents/        agent.py (Public Health), economic_agent.py (Economic Shock), commuter.py (Urban Mobility)
 environment/   grid.py, market.py, road_network.py, transit.py
@@ -57,6 +58,7 @@ pip install -r requirements.txt        # Python 3.12 and 3.13 tested; see the fi
 | Urban Mobility: baseline sanity check | `python replication/sanity_mobility.py` |
 | Urban Mobility: M1-M5 and analysis | `python replication/run_replication_mobility.py`, then `python replication/analyse_mobility.py` |
 | Live dashboard demo | Terminal 1: `python serve_demo.py --wait`. Terminal 2: `streamlit run dashboard/app.py` |
+| Live dashboard demo, Shiny for Python | Terminal 1: `python serve_demo.py --wait`. Terminal 2: `shiny run dashboard/shiny_app.py --port 8001`. Either dashboard can watch the same run |
 | All tests | `python tests/run_all.py` |
 | v1.0.0 equivalence | `python tests/equivalence_vs_v1.py --v1 <v1.0.0 checkout>` and `python tests/output_equivalence_vs_v1.py --v1 <v1.0.0 checkout>` |
 | H3 benchmark, v1.0.0 alongside | `python benchmark/h3_v2_vs_v1.py --v1 <v1.0.0 checkout>` (minutes; close other applications) |
