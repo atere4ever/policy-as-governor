@@ -100,3 +100,10 @@ The full record of decisions, evidence and assurance is in `docs/programme/`.
 
 There was no independent code review of v2 (DEC-023); assurance rests on the automated suite, the v1.0.0 equivalence
 checks run in CI, and the registers in `docs/programme/`.
+
+## v2.1.0
+
+v2.1.0 adds a second dashboard client, `dashboard/shiny_app.py`, with its tests (`tests/test_shiny_dashboard.py`,
+`tests/manual/browser_check_shiny.py`) and a live-run helper (`tests/manual/serve_live.py`). The shared core is the
+same as at v2.0.0: the five hashed files listed above have the same SHA-256, and `tests/test_h5_core_unchanged.py` compares the core
+with the tag `v2.0.0` on every push. No result, configuration or analysis changed.

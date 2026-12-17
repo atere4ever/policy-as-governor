@@ -14,6 +14,7 @@ The simulations are synthetic and uncalibrated: demonstrations of the architectu
 |---|---|
 | v1.0.0 | The code behind the CW2026 paper: two domains (Public Health, Economic Shock) on a shared Policy layer and Aggregator. |
 | v2.0.0 | A domain-agnostic contract: a domain declares its levers (`LeverSpec`) and indicators (`IndicatorSpec`), and the shared core names no domain concept. Every v1.0.0 result is reproduced byte for byte, and a third, structurally different domain, Urban Mobility, runs on the same core with no change to it. |
+| v2.1.0 | A second dashboard, `dashboard/shiny_app.py` (Shiny for Python), a client of the same API beside the Streamlit one. No change to the shared core. |
 
 What changed in v2, and the evidence for each claim, is in `CHANGELOG.md`, `PROVENANCE.md` and `docs/programme/`.
 
@@ -99,6 +100,10 @@ and has no authentication.
 - The API has no authentication and binds to 127.0.0.1: do not expose it to a network.
 - The dashboard was checked in a real browser by hand, not in CI, and the automated checks of the live override are
   single-threaded; one recorded live run covers the threaded case.
+- Streamlit dashboard: a page opened after another page's override would undo it on its next Apply, because it sends
+  every lever that differs from the policy in force. Use one Streamlit page per run, or set every control to the value
+  shown under Policy state before applying (reloading the page does not help: it redraws the declared defaults).
+  The Shiny dashboard sends only the levers moved on its page (B-903 will bring the Streamlit one into line).
 
 Each limitation, and how it is disposed of for v2.0.0, is in `docs/programme/RELEASE_CONDITIONS.md` (DEC-044) and
 `docs/programme/QA_REGISTER.md`.

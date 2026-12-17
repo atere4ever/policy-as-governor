@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v2.1.0 (17 December 2026)
+
+A second dashboard, written with Shiny for Python, as a client of the same API. Nothing in the shared core changed.
 
 - **Shiny for Python dashboard** (`dashboard/shiny_app.py`). A second client of the same API, beside the Streamlit
   dashboard, which it does not replace: controls from `GET /levers`, tiles and chart from `GET /indicators`, live
@@ -8,6 +10,13 @@
   moved on that page, so two pages on one run cannot undo each other's overrides, and it redraws its controls when a
   run with other levers starts. Checked on all three domains, in unit tests against the real API and in a real
   browser against live runs (`docs/programme/` EVD-028).
+- `tests/manual/serve_live.py` serves a paced live run of Economic Shock or Urban Mobility for either dashboard
+  (`serve_demo.py` does Public Health).
+- **Known limitation (Streamlit dashboard).** A Streamlit page draws its controls at the declared defaults and sends
+  every lever that differs from the policy in force. A second Streamlit page opened after another page's override
+  would undo it on its next Apply. Use one Streamlit page per run, or set every control to the value shown under
+  Policy state before applying (reloading does not help: it redraws the defaults). Fixing it changes
+  the shared core, so it is left to a later release (B-903, DEC-048).
 
 ## v2.0.0 (17 December 2026)
 

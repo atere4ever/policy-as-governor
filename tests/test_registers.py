@@ -4,7 +4,7 @@
     EVD-001  evidence      EVIDENCE.md
     QA-001   assurance     QA_REGISTER.md
 
-Structure checks always run. `--release` adds the v2.0.0 gate: nothing may be
+Structure checks always run. `--release` adds the release gate: nothing may be
 Pending, uncommitted, Not started or In progress.
 
 Run from the repository root:
@@ -185,7 +185,9 @@ if RELEASE:
     check("RELEASE: the CW2026 analysis code is unchanged from v1.0.0 (R2)", g)
     cff = open(os.path.join(ROOT, "CITATION.cff"), encoding="utf-8").read()
     m = re.search(r'^date-released:\s*"?(\d{4}-\d{2}-\d{2})"?', cff, re.M)
-    t = git("for-each-ref", "--format=%(creatordate:short)", "refs/tags/v2.0.0")   # the tag's own date
+    v = re.search(r'^version:\s*"?([0-9][^"\s]*)"?', cff, re.M)
+    tag = f"v{v.group(1)}" if v else "v2.0.0"                                       # the release CITATION.cff names
+    t = git("for-each-ref", "--format=%(creatordate:short)", f"refs/tags/{tag}")    # that tag's own date
     want = t.stdout.strip() if t.returncode == 0 and t.stdout.strip() else datetime.date.today().isoformat()
     check(f"RELEASE: CITATION.cff date-released is the release date ({want})",
           [] if m and m.group(1) == want else [f"date-released is {m.group(1) if m else 'missing'}; set it to {want}"])
