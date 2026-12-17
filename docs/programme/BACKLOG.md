@@ -64,11 +64,18 @@ Gate: sanity criteria met; parameters, lever settings and expected directions fr
 | B-505 | Mobility levers and indicators | Four levers; state and window indicators, including `trips_failed` and peak queue | Done: `domains/urban_mobility.py`; the shared core unchanged (DEC-037) |
 | B-506 | Sanity criteria and freeze | No gridlock; most trips complete in a cycle; minimum completed trips set; config hash committed | Done: criteria fixed first (DEC-034), met on 30 calibration and 30 experiment seeds (EVD-023); freeze manifest over 19 files, including the shared core and the expected directions, and the `m5-freeze` tag check (DEC-036, EVD-024); the hash is committed with this milestone, the commit is tagged `m5-freeze`, and the close-out records the tagged commit in `config/mobility/FREEZE.commit` |
 
-## M6 Mobility experiments (Ready)
+## M6 Mobility experiments (Done pending commit, 2026-12-17)
 
 Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 
-## M7 Cross-domain checks (Blocked by M6)
+| ID | Item | Acceptance criteria | Status |
+|---|---|---|---|
+| B-601 | Run the frozen plan | The runner verifies the manifest, the `m5-freeze` tag and the recorded commit, then runs M1 to M5 on seeds 0 to 29 | Done (150 runs) |
+| B-602 | Pre-registered analysis | Paired t, d_z, Bonferroni and Holm on mean trip time; every scenario's figures reported; runs below the minimum listed | Done (EVD-010) |
+| B-603 | Reproduction | The same results on a second platform | Done: identical on Windows and Linux (EVD-025) |
+| B-604 | Unexpected direction explained, labelled exploratory | M3's rise in car trip time examined without changing the plan | Done (DEC-038, EVD-026) |
+
+## M7 Cross-domain checks (Ready once M6 is committed)
 
 Gate: EVD-009 to EVD-012 verified.
 
