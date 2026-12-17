@@ -103,6 +103,6 @@ Gate: every row of `QA_REGISTER.md` assured (with any condition resolved or reco
 
 | ID | Item | Acceptance criteria | Status |
 |---|---|---|---|
-| B-901 | Shiny for Python dashboard (DEC-040) | `dashboard/shiny_app.py`, a second client of the same API beside the Streamlit dashboard: controls from `/levers`, tiles and chart from `/indicators`, live override; works for all three domains; adds no change to the shared core (the H5 check stays green) | Done, uncommitted: EVD-028, QA-021; DEC-047 is open for the programme owner to agree |
+| B-901 | Shiny for Python dashboard (DEC-040) | `dashboard/shiny_app.py`, a second client of the same API beside the Streamlit dashboard: controls from `/levers`, tiles and chart from `/indicators`, live override; works for all three domains; adds no change to the shared core (the H5 check stays green) | Done at 276b940 (EVD-028, QA-021); DEC-047 is open for the programme owner to agree |
 | B-903 | Streamlit dashboard: send only moved levers (found in B-901) | `dashboard/app.py` draws its controls at the policy in force and sends only the levers moved on the page, as the Shiny dashboard does, so a second page cannot undo another's override; a change to the shared core after the release, so it needs a recorded decision first (DEC-043) and its own check | Not started |
 | B-902 | Figshare file names (optional) | A later version holding only the v2.0.0 release archive under its tag name (`policy-as-governor-2.0.0.zip`), with a description saying which version holds which release | Not started |
