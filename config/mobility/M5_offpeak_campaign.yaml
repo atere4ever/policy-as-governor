@@ -1,0 +1,55 @@
+# Urban Mobility, M5: off-peak campaign at strength 0.8 from cycle 3.
+# Every parameter is copied from M1_baseline.yaml unchanged (tests/test_mobility.py checks
+# this); only the name, the description and the policy schedule differ. The lever setting
+# was chosen and frozen before any intervention run (DEC-036) and is not changed after
+# results are seen. The intervention starts at tick 200, the first tick of cycle 3.
+#
+# Each departure moves 15 ticks earlier or later with probability 0.8 x the commuter's compliance
+# (compliance is uniform on 0 to 1, so 40% of departures move on average).
+scenario_name: "M5_offpeak_campaign"
+description: "Off-peak campaign at strength 0.8 from cycle 3"
+
+city:
+  width: 30
+  height: 30
+  zone_size: 5                 # 6 x 6 zones; closed_zones takes (x, y) zone coordinates 0..5
+  river_rows: [14, 15]         # impassable except at the bridges
+  bridge_columns: [5, 15, 25]  # three bridges (DEC-007, DEC-029)
+  road_capacity: 3             # commuters one lane of a road cell holds at once (one lane per direction, DEC-035)
+  bridge_capacity: 2           # bridges are the chokepoints
+  cbd_zones: [[2, 0], [3, 0], [2, 1], [3, 1]]      # central business district, north bank
+  charged_zones: [[2, 0], [3, 0], [2, 1], [3, 1]]  # driving into these pays the congestion charge
+
+population:
+  n_agents: 1000
+  seed: 0                      # single runs only; replications use the seed list
+  share_homes_south: 0.75
+  share_jobs_cbd: 0.85
+  value_of_time_median: 1.0    # money units per tick
+  value_of_time_sigma: 0.5     # log-normal spread
+
+departures:                    # ticks within a 100-tick cycle (DEC-030)
+  morning_mean: 8
+  evening_mean: 38
+  sd: 4
+  offpeak_shift: 15            # how far the off-peak campaign moves a departure
+
+travel:
+  transit_base_capacity: 19    # boardings per tick at transit_capacity = 1
+  transit_speed: 3             # cells per tick in the vehicle (own lanes, DEC-031)
+  transit_access_ticks: 4      # walking and access time added to every transit ride
+  transit_fare: 8              # money units per trip
+  initial_transit_wait: 3      # starting guess of the transit wait, ticks
+  choice_scale: 4              # logit scale of mode choice, ticks
+  learning_rate: 0.3           # weight of the latest trip in each commuter's expectations
+
+run:
+  cycle_ticks: 100
+  n_cycles: 6
+  warmup_cycles: 2             # cycles 1 and 2 discarded; interventions start at tick 200
+  aggregate_interval: 10
+  min_final_trips: 1600        # pre-registered: 80% of the two-trips-a-day maximum (2 x 1,000), set before calibration (DEC-034)
+
+policy_schedule:
+  "200":
+    offpeak_campaign: 0.8

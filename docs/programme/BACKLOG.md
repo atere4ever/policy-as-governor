@@ -51,20 +51,20 @@ Gate: every v1 output reproduced byte for byte on v2 against v1 regenerated from
 | B-404 | Seed-16 demo replay, automated | Status and truth rows equal to `demo/real_run_seed16.jsonl`, through a single-threaded replay proved on v1.0.0 (DEC-026, EVD-021) | Done |
 | B-405 | M4 close-out | The gate skips a local virtual environment; audit compared with v1.0.0 for overrides of every lever kind; CI actions on Node.js 24 (`checkout@v5`, `setup-python@v6`); registers point the manual checks at the automated ones | Done pending CI |
 
-## M5 Urban Mobility baseline (Ready; sizing decisions still open)
+## M5 Urban Mobility baseline (Done pending commit, 2026-12-17)
 
 Gate: sanity criteria met; parameters, lever settings and expected directions frozen and committed with their hash before any intervention run.
 
 | ID | Item | Acceptance criteria | Status |
 |---|---|---|---|
-| B-501 | River-grid network and route cache | Two or three bridges; routes computed once per set of closed zones (DEC-007) | Blocked |
-| B-502 | Commuter agents and mode choice | Mode choice compares car cost (time plus charge, weighted by value of time) with transit time including its queue | Blocked |
-| B-503 | Transit with finite capacity and its own queue | Transit queue length emitted by the environment | Blocked |
-| B-504 | Movement and failure rules | Seeded shuffled order; capacity counted at entry; disconnected trips fail and are counted | Blocked |
-| B-505 | Mobility levers and indicators | Four levers; state and window indicators, including `trips_failed` and peak queue | Blocked |
-| B-506 | Sanity criteria and freeze | No gridlock; most trips complete in a cycle; minimum completed trips set; config hash committed | Blocked |
+| B-501 | River-grid network and route cache | Two or three bridges; routes computed once per set of closed zones (DEC-007) | Done: three bridges (DEC-029), one lane per direction (DEC-035); `environment/road_network.py` |
+| B-502 | Commuter agents and mode choice | Mode choice compares car cost (time plus charge, weighted by value of time) with transit time including its queue | Done: logit choice on learned times; common random numbers (DEC-032); `agents/commuter.py` |
+| B-503 | Transit with finite capacity and its own queue | Transit queue length emitted by the environment | Done: own lanes (DEC-031); `environment/transit.py` |
+| B-504 | Movement and failure rules | Seeded shuffled order; capacity counted at entry; disconnected trips fail and are counted | Done (EVD-022) |
+| B-505 | Mobility levers and indicators | Four levers; state and window indicators, including `trips_failed` and peak queue | Done: `domains/urban_mobility.py`; the shared core unchanged (DEC-037) |
+| B-506 | Sanity criteria and freeze | No gridlock; most trips complete in a cycle; minimum completed trips set; config hash committed | Done: criteria fixed first (DEC-034), met on 30 calibration and 30 experiment seeds (EVD-023); freeze manifest over 19 files, including the shared core and the expected directions, and the `m5-freeze` tag check (DEC-036, EVD-024); the hash is committed with this milestone, the commit is tagged `m5-freeze`, and the close-out records the tagged commit in `config/mobility/FREEZE.commit` |
 
-## M6 Mobility experiments (Blocked by M5)
+## M6 Mobility experiments (Ready once M5 is committed, tagged `m5-freeze`, the tagged commit recorded in the close-out, and CI is green)
 
 Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 
