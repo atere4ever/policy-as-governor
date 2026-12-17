@@ -72,8 +72,8 @@ Gate: M1 to M5 run on 30 paired seeds; every result reported, including nulls.
 |---|---|---|---|
 | B-601 | Run the frozen plan | The runner verifies the manifest, the `m5-freeze` tag and the recorded commit, then runs M1 to M5 on seeds 0 to 29 | Done (150 runs) |
 | B-602 | Pre-registered analysis | Paired t, d_z, Bonferroni and Holm on mean trip time; every scenario's figures reported; runs below the minimum listed | Done (EVD-010) |
-| B-603 | Reproduction | The same results on a second platform | Done: identical on Windows and Linux (EVD-025) |
-| B-604 | Unexpected direction explained, labelled exploratory | M3's rise in car trip time examined without changing the plan | Done (DEC-038, EVD-026) |
+| B-603 | Reproduction | The same results on a second platform | Done: agreed to the printed precision on Windows and Linux; the freeze guard ran on Windows only (EVD-025) |
+| B-604 | Unexpected direction explained, labelled exploratory | M3's rise in car trip time examined (leg split and learned expectations) without changing the plan | Done (DEC-038, EVD-026) |
 
 ## M7 Cross-domain checks (Ready once M6 is committed)
 
