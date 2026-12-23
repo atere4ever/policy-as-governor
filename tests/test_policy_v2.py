@@ -67,7 +67,7 @@ check("scheduled values apply from their tick and persist", L.get_state(9).toll 
 L.get_state(51)
 ev = L.inject_override(mode="offpeak", gate_open=False)
 check("override_issued carries only the validated fields", ev["type"] == "override_issued" and ev["fields"] == {"mode": "offpeak", "gate_open": False} and ev["previous_in_force"] == {"mode": "peak", "gate_open": True})
-check("override is first seen at the next tick, all fields together", L.peek_state(51).mode == "offpeak" and (L.get_state(52).mode, L.get_state(52).gate_open) == ("offpeak", False))
+check("override is first seen at the next tick, all fields together", L.peek_state(51).mode == "offpeak" and (lambda s52: (s52.mode, s52.gate_open) == ("offpeak", False))(L.get_state(52)))
 check("override outranks the schedule, which outranks the default", (lambda: (L.inject_override(toll=9.0), L.get_state(53).toll)[1])() == 9.0)
 st = L.get_state(60)
 check("state_dict lists levers in declaration order", list(L.state_dict(st)) == ["tick", "toll", "gate_open", "mode", "zones"], str(list(L.state_dict(st))))
@@ -110,5 +110,29 @@ for rel in ("policy/policy_layer.py", "dashboard/api_server.py"):
     txt = open(os.path.join(ROOT, rel), encoding="utf8").read()
     hits = sorted(set(m.group(0).lower() for m in LEVER_WORDS.finditer(txt)))
     check(f"{rel} contains no lever or domain names", not hits, str(hits))
+
+# --- 8. cumulative schedules, strict parsing, tick guard, empty override (#3, #9) ----------------------
+L = PolicyLayer(LV, {"policy_schedule": {"10": {"zones": [[1, 1]]}, "20": {"toll": 2.0}}})
+check("a later schedule entry does not revert an earlier lever",
+      L.get_state(15).zones == frozenset({(1, 1)}) and (lambda s: s.toll == 2.0 and s.zones == frozenset({(1, 1)}))(L.get_state(25)))
+L = PolicyLayer(LV, {"policy_schedule": {"10": {"toll": 1.0}, "20": {"toll": 2.0}}})
+check("a later entry wins for the lever it names", L.get_state(25).toll == 2.0)
+check("float schedule keys are refused, not truncated",
+      raises(lambda: PolicyLayer(LV, {"policy_schedule": {30.9: {"toll": 1.0}}}))
+      and raises(lambda: PolicyLayer(LV, {"policy_schedule": {30.0: {"toll": 1.0}}})))
+check("duplicate schedule keys after normalisation are refused",
+      raises(lambda: PolicyLayer(LV, {"policy_schedule": {"30": {"toll": 1.0}, 30: {"toll": 2.0}}})))
+check("non-mapping schedule entries and schedules are refused",
+      raises(lambda: PolicyLayer(LV, {"policy_schedule": {"30": []}}))
+      and raises(lambda: PolicyLayer(LV, {"policy_schedule": {"30": None}}))
+      and raises(lambda: PolicyLayer(LV, {"policy_schedule": [("30", {})]})))
+L = PolicyLayer(LV, {}); L.get_state(5)
+check("duplicate and backwards ticks are refused and record nothing",
+      raises(lambda: L.get_state(5)) and raises(lambda: L.get_state(3)) and L._last_tick == 5)
+check("allow_replay explicitly opts out of the tick guard", L.get_state(5, allow_replay=True).tick == 5)
+check("an empty override is refused and logged, consuming no override_id",
+      raises(lambda: L.inject_override())
+      and L.events()[-1]["type"] == "override_refused"
+      and L.inject_override(toll=1.0)["override_id"] == 1)
 
 print(f"\n{sum(res)}/{len(res)} passed"); sys.exit(0 if all(res) else 1)

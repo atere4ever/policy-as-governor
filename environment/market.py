@@ -72,7 +72,14 @@ class Market:
 
     def refresh_occupancy(self, agents) -> None:
         """Call once per tick BEFORE firms step, to support counterparty
-        lookups against last tick's positions."""
+        lookups against last tick's positions.
+
+        Only positions are snapshotted; distress state is read live as
+        firms step sequentially in list order, so within-tick contagion
+        and restructuring are order-dependent (see Grid.refresh_occupancy
+        and README Limitations). Documented, not changed, to keep the
+        published runs comparable.
+        """
         self._agents_by_cell = {}
         for a in agents:
             self._agents_by_cell.setdefault((a.x, a.y), []).append(a)

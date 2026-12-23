@@ -82,12 +82,15 @@ HAVE_ORIG=os.path.exists(ORIG)
 if HAVE_ORIG:
     class Old: pass
     spec2=importlib.util.spec_from_file_location("prev",ORIG); orig=importlib.util.module_from_spec(spec2); spec2.loader.exec_module(orig)
-    cfg={"policy_schedule":{"30":{"campaign_intensity":0.8,"closed_quadrants":[[0,0],[0,1]]},"60":{"campaign_intensity":0.2}}}
+    # Single-entry schedule: identical to the original layer. (Multi-entry
+    # schedules deliberately differ since #3: entries now merge cumulatively
+    # instead of the latest entry reverting earlier levers.)
+    cfg={"policy_schedule":{"30":{"campaign_intensity":0.8,"closed_quadrants":[[0,0],[0,1]]}}}
     a,b=orig.PolicyLayer(cfg),mk(pl,cfg)
     same=all(flat(a.get_state(t))==flat(b.get_state(t)) for t in range(100))
     a.inject_override(campaign_intensity=0.5); b.inject_override(campaign_intensity=0.5)
-    same2=all(flat(a.get_state(t))==flat(b.get_state(t)) for t in range(100))
-    check("identical PolicyState sequence to the original layer (schedule and override)", same and same2)
+    same2=all(flat(a.get_state(t))==flat(b.get_state(t)) for t in range(100,200))
+    check("identical PolicyState sequence to the original layer (single-entry schedule and override)", same and same2)
 
 
 # 10. threaded: API-style writer + loop reader + status poller
@@ -119,7 +122,7 @@ print(f"  ({len(issued)} overrides, {reads} snapshots)")
 # 11. cost of the audit trail
 def bench(mod,n=200000):
     cfg={"policy_schedule":{"30":{"campaign_intensity":0.8}}}; L=(mk(mod,cfg) if mod is pl else mod.PolicyLayer(cfg)); t0=time.perf_counter()
-    for t in range(n): L.get_state(t % 150)
+    for t in range(n): L.get_state(t % 150, allow_replay=True) if mod is pl else L.get_state(t % 150)
     return (time.perf_counter()-t0)/n*1e6
 print(f"  get_state cost: {bench(pl):.2f} us/call with audit trail"+(f" (original {bench(orig):.2f})" if HAVE_ORIG else ""))
 print(f"\n{sum(res)}/{len(res)} passed"); sys.exit(0 if all(res) else 1)

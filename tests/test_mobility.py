@@ -146,18 +146,22 @@ check("each intervention sets one lever, at the first tick after warm-up (200)",
           for n, c in cfgs.items() if n != "M1_baseline"))
 check("each intervention is accepted by the Policy layer", all(policy(c, c["policy_schedule"]) for c in cfgs.values()))
 check("the pre-registered minimum of completed trips is 80% of two trips a day", M1["run"]["min_final_trips"] == 1600)
-check("the freeze manifest matches every frozen file", freeze.differences() == [], "; ".join(freeze.differences()))
-real = freeze.digest
-freeze.digest = lambda rel: "0" * 64 if rel.endswith("M3_congestion_charge.yaml") else real(rel)
-check("a change to a frozen file is detected", freeze.differences() == ["config/mobility/M3_congestion_charge.yaml differs from the freeze"])
-freeze.digest = real
+check("the freeze manifest matches the frozen plan at the m5-freeze tag (DEC-049)",
+      freeze.differences() == [], "; ".join(freeze.differences()))
+real_manifest = freeze.read_manifest
+freeze.read_manifest = lambda: {**real_manifest(), "config/mobility/M3_congestion_charge.yaml": "0" * 64}
+check("a tampered manifest entry is detected",
+      freeze.differences() == ["config/mobility/M3_congestion_charge.yaml in the manifest differs from the commit tagged m5-freeze"]
+      or freeze.differences() == ["config/mobility/M3_congestion_charge.yaml differs from the freeze"],
+      "; ".join(freeze.differences()))
+freeze.read_manifest = real_manifest
 check("the freeze covers the shared Policy and Analytics layers and the freeze script itself",
       {"policy/policy_layer.py", "analytics/indicators.py", "analytics/telemetry.py", "replication/mobility_freeze.py"} <= set(freeze.FROZEN)
       and len(freeze.FROZEN) == 19)
 check("the expected directions are part of the freeze", "config/mobility/EXPECTED_DIRECTIONS.md" in freeze.FROZEN)
-freeze.digest = lambda rel: "0" * 64 if rel == "replication/mobility_freeze.py" else real(rel)
-check("a change to the freeze script is detected", freeze.differences() == ["replication/mobility_freeze.py differs from the freeze"])
-freeze.digest = real
+freeze.read_manifest = lambda: {**real_manifest(), "replication/mobility_freeze.py": "0" * 64}
+check("a tampered freeze-script entry is detected", len(freeze.differences()) == 1, "; ".join(freeze.differences()))
+freeze.read_manifest = real_manifest
 import shutil, subprocess
 def gitrun(d, *a): return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], capture_output=True, text=True)
 with tempfile.TemporaryDirectory() as d:
@@ -232,5 +236,19 @@ with tempfile.TemporaryDirectory() as d:
 check("analysis: a real shift is found, noise is not",
       st[0]["significant_bonferroni"] == "True" and all(r["significant_bonferroni"] == "False" for r in st[1:]), str([r["p"] for r in st]))
 check("analysis: runs below the minimum are listed and kept", "M1_baseline seed 0" in md and "Kept in every figure" in md)
+
+# -- seed-set assertions (#8): truncated/duplicated inputs fail loudly -------
+def _read_fails(rows):
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, "M1_baseline_runs.csv"), "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["seed", analyse.PRIMARY]); w.writerows(rows)
+        try:
+            analyse.read("M1_baseline", out_dir=d); return False
+        except SystemExit:
+            return True
+check("analysis refuses a truncated seed set", _read_fails([[s, 20.0] for s in range(29)]))
+check("analysis refuses duplicate seeds", _read_fails([[s, 20.0] for s in list(range(30)) + [0]]))
+check("analysis refuses extra seeds and missing primary values",
+      _read_fails([[s, 20.0] for s in range(31)]) and _read_fails([[s, "" if s == 3 else 20.0] for s in range(30)]))
 
 print(f"\n{sum(res)}/{len(res)} passed"); sys.exit(0 if all(res) else 1)

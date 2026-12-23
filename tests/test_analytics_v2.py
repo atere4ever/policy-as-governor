@@ -80,8 +80,9 @@ def stream_equal(interval, seed, n_agents=40, ticks=200, labels="SIR"):
     return True, None
 ok_all = [stream_equal(i, s)[0] for i in (1, 5, 7, 10) for s in range(5)]
 check("Public Health indicators reproduce the v1.0.0 Aggregator on 20 random streams (snapshot, key order, latest_metrics every tick)", all(ok_all), str(ok_all))
-check("the initial snapshot equals v1's before any aggregation",
-      v1tel.Aggregator(v1tel.PlainListBuffer()).latest_metrics == Aggregator(public_health.indicators({}), PlainListBuffer()).latest_metrics)
+check("the initial snapshot is v1's plus tick=None (consistent shape, #5)",
+      Aggregator(public_health.indicators({}), PlainListBuffer()).latest_metrics
+      == {"tick": None, **v1tel.Aggregator(v1tel.PlainListBuffer()).latest_metrics})
 e1 = Aggregator(economic_shock.indicators({}), PlainListBuffer())
 check("Economic Shock keeps snapshot keys S, I, R and gives them its own labels",
       [i["name"] for i in e1.describe_indicators()] == ["S", "I", "R"] and [i["label"] for i in e1.describe_indicators()] == ["Solvent", "Distressed", "Restructured"])
@@ -207,9 +208,13 @@ th = threading.Thread(target=reader); th.start()
 for t in range(3000):
     b.collect([Ev(agent_id=t % 5, place="work" if t % 2 else "road", duration=float(t))]); b.collect_environment([Ev(load=t % 7)]); b.maybe_aggregate(t)
 stop.set(); th.join()
-check("a reader polling latest_metrics during 3000 aggregations never sees a partial snapshot", not bad and first == {i.name: i.initial() for i in INDS}, str(bad[:1]))
+check("a reader polling latest_metrics during 3000 aggregations never sees a partial snapshot", not bad and first == {"tick": None, **{i.name: i.initial() for i in INDS}}, str(bad[:1]))
 before = b.latest_metrics; b.collect([Ev(agent_id=1, place="road")]); b.maybe_aggregate(3001)
 check("a snapshot already handed out is never mutated", before is not b.latest_metrics and before["tick"] == 2999)
+snap = b.maybe_aggregate(3002) if b.collect([Ev(agent_id=1, place="work")]) is None else None
+snap["at_work"] = 999; b.latest_metrics["at_work"] = 999
+check("mutating a handed-out snapshot cannot corrupt latest_metrics (#5)",
+      b.latest_metrics["at_work"] != 999 and b.latest_metrics["tick"] == 3002)
 
 # --- 9. serving ------------------------------------------------------------------------------------
 d = agg(INDS, 1).describe_indicators()

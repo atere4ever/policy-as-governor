@@ -130,11 +130,25 @@ def _widget(spec):
                                  value=float(default), step=0.1, key=key, help=help_))
 
 
+def _to_send(controls, drawn, in_force):
+    """The override body: only levers moved on THIS page (control differs
+    from the value it was drawn with or last sent) that also differ from
+    the policy in force. A lever left alone is never sent, so this page
+    cannot silently undo another page's override (B-903, as in Shiny)."""
+    moved = {n: v for n, v in controls.items()
+             if v is not None and _canon(v) != _canon(drawn.get(n, object()))}
+    return {n: v for n, v in moved.items()
+            if _canon(v) != _canon(in_force.get(n, object()))}
+
+
 def _apply(controls):
-    """POST the levers whose control differs from the policy in force."""
+    """POST the levers moved on this page that differ from the policy in force."""
+    if any(v is None for v in controls.values()):
+        st.error("Fix the invalid control above before applying; nothing was sent.")
+        return
     in_force = st.session_state.get("policy_now", {})
-    body = {n: v for n, v in controls.items()
-            if v is not None and _canon(v) != _canon(in_force.get(n, object()))}
+    drawn = st.session_state.get("drawn_controls", {})
+    body = _to_send(controls, drawn, in_force)
     if not body:
         st.info("No change from the policy in force.")
         return
@@ -162,6 +176,10 @@ def _apply(controls):
             issued_tick = max(hist_now) if hist_now else None
         if issued_tick is not None:
             st.session_state.override_marks.append((issued_tick, body))
+        # What was sent is now this page's drawn baseline, so a second
+        # Apply does not resend it and later moves are measured from here.
+        st.session_state.drawn_controls = {
+            **st.session_state.get("drawn_controls", {}), **body}
         # Neutral wording: this box does not refresh, so it must stay true
         # after the override becomes active. Live status is in Policy state.
         st.success("Override submitted: " + ", ".join(f"{k} = {_fmt(v)}" for k, v in body.items()))
@@ -194,9 +212,20 @@ except Exception:
     pass
 with st.sidebar:
     st.header("Intervention")
+    st.warning(
+        "One operator page per run is safest. Apply sends only the levers "
+        "you moved on this page, but the controls start at the declared "
+        "defaults, not necessarily the policy in force — check Policy "
+        "state before applying.")
     if not levers:
         st.info("Waiting for the simulation to declare its levers…")
     controls = {spec["name"]: _widget(spec) for spec in levers}
+    # The values the controls were first drawn with on this page. Apply
+    # measures "moved" against these (updated to what was last sent).
+    if not isinstance(st.session_state.get("drawn_controls"), dict):
+        st.session_state.drawn_controls = {}
+    for _name, _value in controls.items():
+        st.session_state.drawn_controls.setdefault(_name, _value)
     for spec in levers:
         st.caption(f"`{spec['name']}`: {spec.get('doc', '')}".rstrip(": "))
     if levers and st.button(BUTTON_LABEL, type="primary", **_stretch(st.button)):
@@ -256,8 +285,8 @@ def observe():
             st.session_state.override_marks.clear()
 
         # Before the first analytics snapshot the API reports each indicator's
-        # initial value and no tick; that is "waiting", not data.
-        if "tick" not in kpis:
+        # initial value and tick None; that is "waiting", not data.
+        if kpis.get("tick") is None:
             st.info("Waiting for the first KPI snapshot from the simulation…")
             values = {i["name"]: None for i in indicators}
         else:

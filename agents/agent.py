@@ -74,6 +74,16 @@ class AgentPopulation:
         self._rng = random.Random(seed)
 
     def step_all(self, policy_state, grid) -> List[AgentEvent]:
+        """Step agents sequentially in list (ID) order.
+
+        Within-tick semantics are therefore order-dependent, not
+        synchronous: occupancy reflects last tick's positions, but
+        health_state is read live from shared agent objects, so an agent
+        infected or recovered early in the tick affects cellmates who
+        step later in the same tick. This is the semantics the published
+        runs used; documented here and in README Limitations, and
+        deliberately not changed so results remain comparable.
+        """
         events = [a.step(policy_state, grid, self._rng) for a in self.agents]
         return events
 

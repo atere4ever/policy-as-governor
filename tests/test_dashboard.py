@@ -59,6 +59,8 @@ check("policy tiles show each declared lever", {"closed_quadrants", "campaign_in
 check("one slider for the float lever, one multiselect for the bounded cell lever",
       [s.label for s in at.slider] == ["campaign_intensity"] and [m.label for m in at.multiselect] == ["closed_quadrants"])
 check("the multiselect offers the grid's quadrants (20-cell grid, size 4: 0..4 x 0..4)", len(at.multiselect[0].options) == 25, str(len(at.multiselect[0].options)))
+check("the page warns about multiple operator pages (#7)",
+      any("One operator page per run" in w.value for w in at.warning), str([w.value for w in at.warning]))
 POSTED.clear(); click(at)
 check("pressing Apply with nothing changed sends nothing", POSTED == [] and any("No change" in i.value for i in at.info), str([i.value for i in at.info]))
 at.slider[0].set_value(0.4); POSTED.clear(); click(at)
@@ -67,6 +69,10 @@ check("the override reached the Policy layer", pol.peek_state(21).campaign_inten
 check("the page records the override mark", at.session_state.override_marks[-1][1] == {"campaign_intensity": 0.4}, str(at.session_state.override_marks))
 at.multiselect[0].set_value(["0,1", "2,3"]); POSTED.clear(); click(at)
 check("a cell lever is sent as [row, col] pairs", POSTED == [{"closed_quadrants": [[0, 1], [2, 3]]}], str(POSTED))
+pol.inject_override(closed_quadrants=[[4, 4]])   # another page's override, not moved on this page
+at.slider[0].set_value(0.6); POSTED.clear(); click(at)
+check("Apply sends only levers moved on this page, never undoing another page (#7)",
+      POSTED == [{"campaign_intensity": 0.6}] and pol.peek_state(21).closed_quadrants == frozenset({(4, 4)}), str(POSTED))
 
 
 # --- the chart shows one indicator: the primary by default, or the one picked ------------------------
