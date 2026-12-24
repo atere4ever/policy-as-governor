@@ -11,7 +11,7 @@ abstract: >-
   and methods research, not forecasting or operational policy advice.
 type: software
 version: "2.1.1"
-# Set date-released to the actual v2.1.1 release date before tagging.
+date-released: "2026-12-24"
 authors:
   - family-names: Atere
     given-names: Oluwashina

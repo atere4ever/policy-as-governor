@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## v2.1.1 (24 December 2026)
 
-Fixes from the 23 December 2026 review (issues #1-#9), credited to Oluwashina Atere. Published
-single-entry schedule results are unchanged: the v1.0.0 equivalence checks still pass exactly.
+Patch release: post-review fixes, CI hardening and archiving metadata. No new domain, dashboard or
+user-visible capability, and no change to published model semantics. Published single-entry schedule
+results are unchanged: the v1.0.0 equivalence checks still pass exactly.
 
 - Multi-entry policy schedules merge cumulatively; a later entry no longer reverts earlier levers (#3).
 - Aggregator snapshots are copies, so callers cannot mutate `latest_metrics`; the initial snapshot
@@ -16,8 +17,10 @@ single-entry schedule results are unchanged: the v1.0.0 equivalence checks still
   pages (B-903, #7).
 - Within-tick sequential update order in Public Health/Economic Shock is documented (#4).
 - CI recomputes the Urban Mobility statistics from the shipped CSVs and diffs them (#2);
-  Dependabot and a `pip-audit` job are added and Actions are pinned by SHA (#1). No hashed
-  lockfile yet.
+  Dependabot and a `pip-audit` job are added, Actions are pinned by SHA, and CI installs from the
+  universal hashed `requirements.lock` (#1).
+- Zenodo archiving metadata added (`.zenodo.json`, updated `CITATION.cff` with ORCID iDs);
+  Figshare remains the CW2026 companion record and v2.1.0 is not duplicated on Zenodo.
 - Post-release maintenance of freeze-listed files is recorded as DEC-049; the freeze manifest and
   tag remain the historical record and confirmatory re-runs on changed code are still refused.
 
