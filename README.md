@@ -44,8 +44,10 @@ the repository root (configs and output paths are relative).
 ## Install
 
 ```
-pip install -r requirements.txt        # Python 3.12 and 3.13 tested; see the file for versions
+pip install --require-hashes -r requirements.lock
 ```
+
+Python 3.12 and 3.13 are tested. `requirements.lock` is the universal, hashed lockfile for reproducible installs across platforms; `requirements.txt` remains the readable list of direct dependencies and lower bounds.
 
 ## Common tasks
 
