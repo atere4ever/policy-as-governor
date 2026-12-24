@@ -38,9 +38,39 @@ SECONDARY = ["final_peak_road_queue", "final_peak_transit_queue", "final_car_sha
              "final_mean_car_trip_time", "final_mean_transit_trip_time"]
 
 
-def read(name):
-    with open(os.path.join(OUT, f"{name}_runs.csv"), newline="") as f:
-        return {int(r["seed"]): r for r in csv.DictReader(f)}
+EXPECTED_SEEDS = list(range(30))   # the pre-registered paired seeds (DEC-006)
+
+
+def read(name, out_dir=None):
+    """One scenario's runs keyed by seed, asserting the pre-registered set.
+
+    A truncated, duplicated or extra-seed input must fail loudly here:
+    silently intersecting seed sets would still produce a report headed
+    "30 paired seeds" from fewer, or different, runs.
+    """
+    path = os.path.join(out_dir or OUT, f"{name}_runs.csv")
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    seeds = []
+    for r in rows:
+        try:
+            seeds.append(int(r["seed"]))
+        except (KeyError, TypeError, ValueError):
+            raise SystemExit(f"{path}: row with missing or non-integer seed: {r!r}")
+    dup = sorted({s for s in seeds if seeds.count(s) > 1})
+    if dup:
+        raise SystemExit(f"{path}: duplicate seed rows {dup}; expected exactly seeds 0-29")
+    if sorted(seeds) != EXPECTED_SEEDS:
+        missing = [s for s in EXPECTED_SEEDS if s not in seeds]
+        extra = [s for s in seeds if s not in EXPECTED_SEEDS]
+        raise SystemExit(
+            f"{path}: expected exactly seeds 0-29, got {len(seeds)} rows "
+            f"(missing {missing}, extra {extra})")
+    runs = {int(r["seed"]): r for r in rows}
+    for s in EXPECTED_SEEDS:
+        if num(runs[s].get(PRIMARY)) is None:
+            raise SystemExit(f"{path}: seed {s} has no {PRIMARY} value")
+    return runs
 
 
 def num(v):
@@ -75,9 +105,10 @@ def main():
     rows, pvals = [], []
     for name in SCENARIOS[1:]:
         r = runs[name]
-        seeds = sorted(set(base) & set(r))
-        pairs = [(num(base[s][PRIMARY]), num(r[s][PRIMARY])) for s in seeds]
-        pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+        # read() has asserted exactly seeds 0-29 with a primary value in
+        # every scenario, so the pairing is the full pre-registered set.
+        pairs = [(num(base[s][PRIMARY]), num(r[s][PRIMARY])) for s in EXPECTED_SEEDS]
+        assert len(pairs) == 30 and all(a is not None and b is not None for a, b in pairs)
         diffs = [b - a for a, b in pairs]
         m, sd = mean_sd(diffs)
         t, p = stats.ttest_rel([b for _, b in pairs], [a for a, _ in pairs])
@@ -89,7 +120,7 @@ def main():
     for row, rej in zip(rows, holm(pvals)):
         row["significant_holm"] = rej
     with open(os.path.join(OUT, "stats_mobility.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
     lines = ["# Urban Mobility results (M1 to M5, 30 paired seeds)", "",
              "Synthetic and uncalibrated. Pre-registered plan: DEC-006 and DEC-036; every result reported.", "",

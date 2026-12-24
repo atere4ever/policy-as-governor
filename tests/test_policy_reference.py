@@ -59,12 +59,24 @@ check("Economic Shock levers: audit log equal to v1.0.0 (wall_time ignored, fiel
       norm_events(a.events()) == norm_events(b.events()))
 
 cfg2 = {"grid": {"width": 20, "height": 20, "quadrant_size": 4},
-        "policy_schedule": {"30": {"closed_quadrants": [[1, 1], [1, 2], [2, 1], [2, 2]]}, "60": {"campaign_intensity": 0.8}}}
+        "policy_schedule": {"30": {"closed_quadrants": [[1, 1], [1, 2], [2, 1], [2, 2]]}}}
 a, b = v1.PolicyLayer(cfg2), pl.PolicyLayer(PH(cfg2), cfg2)
 ok = True
 for t in range(100):
     if t == 45: a.inject_override(campaign_intensity=0.5); b.inject_override(campaign_intensity=0.5)
     ok &= flat_v1(a.get_state(t), LEVERS[:2]) == flat_v2(b.get_state(t))
-check("Public Health levers: same states as v1.0.0 (without the unused resource_multiplier)", ok)
+check("Public Health levers: same states as v1.0.0 on a single-entry schedule (without resource_multiplier)", ok)
+
+# Multi-entry schedules deliberately differ from v1 since #3: entries merge
+# cumulatively, so the tick-30 closures persist past the tick-60 campaign
+# entry instead of silently reverting.
+cfg3 = {"grid": {"width": 20, "height": 20, "quadrant_size": 4},
+        "policy_schedule": {"30": {"closed_quadrants": [[1, 1]]}, "60": {"campaign_intensity": 0.8}}}
+b = pl.PolicyLayer(PH(cfg3), cfg3)
+states = {t: b.get_state(t) for t in (59, 60, 99)}
+check("multi-entry schedule merges cumulatively (#3)",
+      states[59].closed_quadrants == frozenset({(1, 1)})
+      and states[60].campaign_intensity == 0.8
+      and states[99].closed_quadrants == frozenset({(1, 1)}))
 
 print(f"\n{sum(res)}/{len(res)} passed"); sys.exit(0 if all(res) else 1)

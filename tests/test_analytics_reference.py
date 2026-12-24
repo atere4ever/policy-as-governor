@@ -45,7 +45,9 @@ def record(runner, pop_cls, cfg_path, seed):
 def compare(ticks, indicators, interval):
     a = v1.Aggregator(v1.PlainListBuffer(), interval_ticks=interval)
     b = Aggregator(indicators, PlainListBuffer(), interval_ticks=interval)
-    if a.latest_metrics != b.latest_metrics:
+    # v2 initial snapshot adds tick=None for a consistent shape (#5);
+    # every computed snapshot below must still equal v1 exactly.
+    if {"tick": None, **a.latest_metrics} != b.latest_metrics:
         return "initial latest_metrics differ"
     for t, ev in enumerate(ticks):
         a.collect(ev); b.collect(ev)

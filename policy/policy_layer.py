@@ -20,8 +20,9 @@ What v1 guaranteed, and v2 keeps unchanged:
     snapshot already handed out is never changed;
   * pending overrides are read as ONE consistent copy under a lock, so a
     multi-field override is seen all-or-nothing;
-  * precedence: override, then the scheduled entry for the latest scheduled
-    tick <= now, then the default;
+  * precedence: override, then the cumulative merge of every scheduled
+    entry with tick <= now (later entries win per lever, earlier levers
+    persist), then the default;
   * audit events override_issued / override_applied / schedule_active, with
     the tick of the snapshot that actually contained the change.
 
@@ -269,10 +270,30 @@ class PolicyLayer:
         self._config = scenario_config
 
         # Schedules are validated once, here, so a bad config fails before
-        # tick 0. Keys are normalised to int ("30" and 30 behave the same).
+        # tick 0. Keys are normalised to int ("30" and 30 behave the same),
+        # but parsing is strict: a float key is never truncated, duplicate
+        # keys after normalisation are refused rather than overwritten, and
+        # an entry must be a mapping. A malformed schedule is a config error
+        # to surface, not something to repair silently.
+        raw_schedule = scenario_config.get("policy_schedule")
+        if raw_schedule is None:
+            raw_schedule = {}
+        if not isinstance(raw_schedule, Mapping):
+            raise LeverError(
+                f"policy_schedule: expected a mapping of tick to entry, "
+                f"got {type(raw_schedule).__name__}")
         self._schedule: Dict[int, Dict[str, Any]] = {}
-        for t, entry in (scenario_config.get("policy_schedule") or {}).items():
-            self._schedule[int(t)] = self._validate(entry or {}, f"policy_schedule[{t}]")
+        for t, entry in raw_schedule.items():
+            tick = self._schedule_tick(t)
+            if tick in self._schedule:
+                raise LeverError(
+                    f"policy_schedule: duplicate entries for tick {tick} "
+                    f"(keys that normalise to the same tick are refused)")
+            if not isinstance(entry, Mapping):
+                raise LeverError(
+                    f"policy_schedule[{t!r}]: expected a mapping of lever "
+                    f"to value, got {type(entry).__name__}")
+            self._schedule[tick] = self._validate(dict(entry), f"policy_schedule[{t}]")
 
         self._overrides: Dict[str, Any] = {}
         self._lock = threading.Lock()
@@ -300,6 +321,20 @@ class PolicyLayer:
         for s in self._specs:
             out[s.name] = s.to_json(state.values[s.name])
         return out
+
+    @staticmethod
+    def _schedule_tick(t: Any) -> int:
+        """A schedule key as an int tick, or LeverError. Ints and decimal
+        strings only: 30.9 must not silently become 30."""
+        if _is_int(t):
+            return int(t)
+        if isinstance(t, str) and t.strip() and (
+                t.strip().isdigit()
+                or (t.strip()[0] in "+-" and t.strip()[1:].isdigit())):
+            return int(t.strip())
+        raise LeverError(
+            f"policy_schedule: tick keys must be integers or integer "
+            f"strings, got {t!r}")
 
     def _validate(self, fields_: Dict[str, Any], where: str) -> Dict[str, Any]:
         """Normalised copy of `fields_`, or LeverError naming every problem."""
@@ -329,9 +364,13 @@ class PolicyLayer:
         Returns the recorded 'override_issued' event (a copy). An invalid
         override raises LeverError after recording an 'override_refused'
         event; nothing is queued and no override_id is consumed. A multi-field
-        override with one invalid field is refused whole.
+        override with one invalid field is refused whole. An empty override
+        is refused the same way: it would otherwise create issued/applied
+        audit events for a change that never happened.
         """
         try:
+            if not kwargs:
+                raise LeverError("override: at least one lever must be given")
             clean = self._validate(kwargs, "override")
         except LeverError as e:
             with self._lock:
@@ -381,14 +420,20 @@ class PolicyLayer:
 
     def _active_schedule_entry(self, tick: int) -> Dict[str, Any]:
         """
-        Returns the schedule entry for the LATEST scheduled tick <= current
-        tick, so a policy change (e.g. a lockdown declared at tick 30)
-        persists in subsequent ticks rather than reverting to defaults
-        immediately after. Falls back to {} if nothing has been scheduled
-        yet at this point in the run.
+        The cumulative merge of every schedule entry with tick <= current
+        tick, in tick order, so a policy change (e.g. closures declared at
+        tick 30) persists when a later entry (a campaign at tick 60) adds
+        another lever, instead of silently reverting the earlier one. A
+        later entry wins per lever it names; to end an earlier intervention
+        a later entry must set that lever back explicitly. Falls back to {}
+        if nothing has been scheduled yet at this point in the run.
         """
-        key = self._active_schedule_key(tick)
-        return self._schedule[key] if key is not None else {}
+        merged: Dict[str, Any] = {}
+        for t in sorted(self._schedule):
+            if t > tick:
+                break
+            merged.update(self._schedule[t])
+        return merged
 
     def _build(self, tick: int, overrides: Dict[str, Any]) -> PolicyState:
         scheduled = self._active_schedule_entry(tick)
@@ -408,13 +453,29 @@ class PolicyLayer:
         with self._lock:
             return self._build(tick, dict(self._overrides))
 
-    def get_state(self, tick: int) -> PolicyState:
+    def get_state(self, tick: int, *, allow_replay: bool = False) -> PolicyState:
         """
         The simulation's per-tick snapshot, called once per tick by the
         simulation loop. Builds the snapshot from one consistent copy of the
         pending overrides, then records the audit events for this tick.
+
+        Ticks must strictly increase: a duplicate or backwards tick would
+        record applied_at_tick / schedule_active against a snapshot the run
+        had already passed, so it raises LeverError and records nothing.
+        Callers that legitimately re-drive ticks on one layer (benchmarks,
+        replay harnesses) pass allow_replay=True to opt out explicitly;
+        observers should use peek_state(), which records nothing.
         """
+        if not _is_int(tick):
+            raise LeverError(f"get_state: tick must be an integer, got {tick!r}")
+        tick = int(tick)
         with self._lock:
+            if (not allow_replay and self._last_tick is not None
+                    and tick <= self._last_tick):
+                raise LeverError(
+                    f"get_state: tick {tick} does not follow the last built "
+                    f"tick {self._last_tick}; ticks must strictly increase "
+                    f"(pass allow_replay=True only for benchmarks/replay)")
             state = self._build(tick, dict(self._overrides))
             self._record(tick, state)
         return state

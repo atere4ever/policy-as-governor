@@ -17,6 +17,14 @@ def check(name, ok, detail=""):
 
 check("default bind address is 127.0.0.1 (server thread)", inspect.signature(api_server._ServerThread.__init__).parameters["host"].default == "127.0.0.1")
 check("default bind address is 127.0.0.1 (start function)", inspect.signature(api_server.start_api_server_in_thread).parameters["host"].default == "127.0.0.1")
+def _raises(fn):
+    try: fn(); return False
+    except ValueError: return True
+check("non-loopback binds are refused without an explicit unsafe opt-in (#6)",
+      all(_raises(lambda h=h: api_server._check_bind_host(h)) for h in ("0.0.0.0", "192.168.1.10", "::", "example.com")))
+check("loopback binds are allowed", all(api_server._check_bind_host(h) is None for h in ("127.0.0.1", "::1", "localhost")))
+check("the unsafe opt-in is explicit and works",
+      api_server._check_bind_host("0.0.0.0", allow_unsafe_bind=True) is None)
 
 from domains.economic_shock import levers as ECON, indicators as ECON_IND
 policy = PolicyLayer(ECON({}), {"policy_schedule": {}}); agg = Aggregator(ECON_IND({}), TelemetryBuffer(), interval_ticks=5)

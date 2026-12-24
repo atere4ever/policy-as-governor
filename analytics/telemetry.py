@@ -125,7 +125,10 @@ class Aggregator:
         self._count: Dict[str, Dict[Any, int]] = {f: {} for f in self._state_fields}   # field -> value key -> agents
         self._categories = {f: {_hk(i.category) for i in self.indicators if i.family == "state" and i.field == f}
                             for f in self._state_fields}
-        self._last_snapshot: Dict[str, Any] = {i.name: i.initial() for i in self.indicators}
+        # Same shape as a computed snapshot from the start: tick is None
+        # until the first aggregation, rather than the key being absent.
+        self._last_snapshot: Dict[str, Any] = {"tick": None,
+                                               **{i.name: i.initial() for i in self.indicators}}
         # Agents whose last value of a state field matches no declared category
         # (field -> count), as of the latest snapshot. Empty when the domain's
         # categories are complete; a diagnostic, never part of the snapshot.
@@ -134,9 +137,12 @@ class Aggregator:
     @property
     def latest_metrics(self) -> Dict[str, Any]:
         """The most recently computed snapshot. Used by the API server
-        (/status) without re-aggregating on every HTTP request. The dict is
-        replaced, never mutated, so a reader on another thread sees a whole one."""
-        return self._last_snapshot
+        (/status) without re-aggregating on every HTTP request. A copy is
+        returned, so a reader on another thread sees a whole snapshot and
+        no caller can mutate the stored one through the dict it was handed.
+        Before the first aggregation the snapshot is {"tick": None, ...}
+        with each indicator's initial value."""
+        return dict(self._last_snapshot)
 
     def describe_indicators(self) -> List[Dict[str, Any]]:
         """The declared indicators, JSON-friendly, in declaration order."""
@@ -167,7 +173,9 @@ class Aggregator:
         self._last_snapshot = snapshot  # replaced whole: safe for a reader on another thread
         self._pending = []
         self._pending_env = []
-        return snapshot
+        # Hand out a copy: the stored snapshot must not be mutable through
+        # the dict a caller received.
+        return dict(snapshot)
 
     # -- state ---------------------------------------------------------------------------
 

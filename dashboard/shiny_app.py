@@ -177,8 +177,8 @@ class Observed:
             self.marks.clear()
 
         # Before the first analytics snapshot the API reports each indicator's
-        # initial value and no tick; that is "waiting", not data.
-        if "tick" not in kpis:
+        # initial value and tick None; that is "waiting", not data.
+        if kpis.get("tick") is None:
             view["waiting"] = True
             view["values"] = {i["name"]: None for i in inds}
         else:

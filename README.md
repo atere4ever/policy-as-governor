@@ -100,10 +100,14 @@ and has no authentication.
 - The API has no authentication and binds to 127.0.0.1: do not expose it to a network.
 - The dashboard was checked in a real browser by hand, not in CI, and the automated checks of the live override are
   single-threaded; one recorded live run covers the threaded case.
-- Streamlit dashboard: a page opened after another page's override would undo it on its next Apply, because it sends
-  every lever that differs from the policy in force. Use one Streamlit page per run, or set every control to the value
-  shown under Policy state before applying (reloading the page does not help: it redraws the declared defaults).
-  The Shiny dashboard sends only the levers moved on its page (B-903 will bring the Streamlit one into line).
+- Streamlit dashboard: Apply sends only the levers moved on that page, so a page cannot silently undo another
+  page's override; but its controls start at the declared defaults, not necessarily the policy in force. One
+  operator page per run is still safest, and the page warns to check Policy state before applying.
+- Public Health and Economic Shock updates are sequential within a tick, not synchronous: occupancy is last
+  tick's positions, but health/distress state is read live from shared agent objects as agents step in list
+  (ID) order. Infection or recovery can therefore propagate within the tick, and early-ID agents act on a
+  different within-tick world from late-ID agents. This is the semantics the published runs used; it is
+  documented, not changed, so results remain comparable.
 
 Each limitation, and how it is disposed of for v2.0.0, is in `docs/programme/RELEASE_CONDITIONS.md` (DEC-044) and
 `docs/programme/QA_REGISTER.md`.

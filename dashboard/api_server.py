@@ -44,6 +44,8 @@ Dependencies:
     pip install fastapi uvicorn pydantic
 """
 
+import ipaddress
+import os
 import threading
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -142,10 +144,44 @@ app.add_middleware(
         "http://localhost:8501",
         "http://127.0.0.1:8501",
     ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    # No credentials are used; only the methods/headers the dashboards need.
+    # CORS is not access control — the loopback bind below is the boundary.
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
+
+
+def _is_loopback(host: str) -> bool:
+    if host in ("localhost",):
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _check_bind_host(host: str, allow_unsafe_bind: bool = False) -> None:
+    """Refuse a non-loopback bind unless explicitly opted in.
+
+    POST /override has no authentication, so exposing this server beyond
+    loopback hands policy control to anyone who can reach the port. The
+    opt-in is deliberately explicit: allow_unsafe_bind=True, or the
+    PAG_ALLOW_UNSAFE_BIND=1 environment variable.
+    """
+    if _is_loopback(host):
+        return
+    if allow_unsafe_bind or os.environ.get("PAG_ALLOW_UNSAFE_BIND") == "1":
+        logger.warning(
+            "[API] Binding to non-loopback host %r with unauthenticated "
+            "/override: anyone who can reach this port controls the policy.",
+            host)
+        return
+    raise ValueError(
+        f"refusing to bind the unauthenticated simulation API to "
+        f"non-loopback host {host!r}; use 127.0.0.1, or pass "
+        f"allow_unsafe_bind=True / set PAG_ALLOW_UNSAFE_BIND=1 if you "
+        f"really mean to expose it")
 
 
 # --- Endpoints ---
@@ -344,6 +380,7 @@ def start_api_server_in_thread(
     host: str = "127.0.0.1",   # local only: /override has no authentication
     port: int = 8000,
     initial_tick: int = 0,
+    allow_unsafe_bind: bool = False,
 ) -> _ServerThread:
     """
     Initialise the API's global state AND start serving it, both within
@@ -354,13 +391,16 @@ def start_api_server_in_thread(
     Args:
         policy_layer: The live PolicyLayer instance from the simulation.
         aggregator:   The live Aggregator instance from the simulation.
-        host, port:   Bind address for the API server.
+        host, port:   Bind address for the API server. Non-loopback hosts
+                      are refused unless allow_unsafe_bind is set (see
+                      _check_bind_host).
         initial_tick: Starting tick (usually 0).
 
     Returns:
         The running _ServerThread. Call .stop() on it when the
         simulation loop finishes, so the port is released cleanly.
     """
+    _check_bind_host(host, allow_unsafe_bind)
     initialise_api(policy_layer, aggregator, initial_tick=initial_tick)
     thread = _ServerThread(app, host=host, port=port)
     thread.start()

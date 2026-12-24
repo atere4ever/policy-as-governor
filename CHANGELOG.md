@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+Fixes from the 23 December 2026 review (issues #1-#9), credited to Oluwashina Atere. Published
+single-entry schedule results are unchanged: the v1.0.0 equivalence checks still pass exactly.
+
+- Multi-entry policy schedules merge cumulatively; a later entry no longer reverts earlier levers (#3).
+- Aggregator snapshots are copies, so callers cannot mutate `latest_metrics`; the initial snapshot
+  carries `tick: None` for a consistent shape (#5).
+- `analyse_mobility.py` asserts exactly the pre-registered seeds 0-29 per scenario (#8).
+- `PolicyLayer.get_state` requires strictly increasing ticks (`allow_replay=True` for benchmarks),
+  empty overrides are refused, and schedule parsing is strict (#9).
+- The API refuses non-loopback binds without an explicit unsafe opt-in; CORS is tightened (#6).
+- The Streamlit dashboard sends only levers moved on that page and warns about multiple operator
+  pages (B-903, #7).
+- Within-tick sequential update order in Public Health/Economic Shock is documented (#4).
+- CI recomputes the Urban Mobility statistics from the shipped CSVs and diffs them (#2);
+  Dependabot and a `pip-audit` job are added and Actions are pinned by SHA (#1). No hashed
+  lockfile yet.
+- Post-release maintenance of freeze-listed files is recorded as DEC-049; the freeze manifest and
+  tag remain the historical record and confirmatory re-runs on changed code are still refused.
+
 ## v2.1.0 (17 December 2026)
 
 A second dashboard, written with Shiny for Python, as a client of the same API. Nothing in the shared core changed.
