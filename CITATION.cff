@@ -1,23 +1,41 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below."
-title: "Policy-as-Governor: code accompanying CW2026 paper 4484, with the v2 domain-agnostic contract"
+message: "If you use this software, please cite the paper below. For an exact archived software release, cite that release's Zenodo version DOI."
+title: "Policy-as-Governor"
+abstract: >-
+  Policy-as-Governor is a runtime governance architecture for interactive,
+  human-on-the-loop policy experimentation in multi-agent simulations. Policy
+  is externalised as an immutable per-tick PolicyState snapshot, separating
+  intervention logic from agent and environment code. The software demonstrates
+  the architecture in three synthetic, uncalibrated domains: Public Health,
+  Economic Shock and Urban Mobility. Outputs are for architecture demonstration
+  and methods research, not forecasting or operational policy advice.
 type: software
-version: "2.1.0"
-date-released: "2026-12-17"
-doi: "10.6084/m9.figshare.35326270"
+version: "2.1.1"
+# Set date-released to the actual v2.1.1 release date before tagging.
 authors:
   - family-names: Atere
     given-names: Oluwashina
     affiliation: University of Bradford
-  - family-names: Eldabi
-    given-names: Tillal
-    affiliation: University of Bradford
-  - family-names: Mehmood
-    given-names: Irfan
-    affiliation: University of Bradford
+    orcid: "https://orcid.org/0009-0008-6784-4976"
 license: MIT
 repository-code: "https://github.com/atere4ever/policy-as-governor"
 url: "https://github.com/atere4ever/policy-as-governor"
+keywords:
+  - runtime governance
+  - human-on-the-loop
+  - multi-agent systems
+  - agent-based modelling
+  - policy simulation
+  - interactive simulation
+  - decision support
+  - reproducibility
+  - public health simulation
+  - economic shock simulation
+  - urban mobility
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35326270"
+    description: "Code and data companion to CW2026 paper 4484; not the DOI for this software release"
 preferred-citation:
   type: conference-paper
   title: "Policy-as-Governor: A Runtime Governance Architecture for Interactive Policy Experimentation in Multi-Agent Cyberworlds"
