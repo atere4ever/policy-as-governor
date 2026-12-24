@@ -16,13 +16,13 @@ jobs:
   suite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0          # full history and tags: the H5 check compares the core across m5-freeze (EVD-009)
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.13"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.lock
       - run: python tests/run_all.py
         env:
           REQUIRE_GIT: "1"        # in CI a missing history or tag fails the H5 check instead of skipping it
@@ -30,14 +30,46 @@ jobs:
   equivalence-vs-v1:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: v1.0.0
           path: v1
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.13"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.lock
       - run: python tests/equivalence_vs_v1.py --v1 v1
       - run: python tests/output_equivalence_vs_v1.py --v1 v1
+
+  # The shipped Urban Mobility statistics must be what the current analysis
+  # code produces from the shipped run CSVs. analyse_mobility.py asserts
+  # exactly the pre-registered seeds 0-29 per scenario, recomputes
+  # stats_mobility.csv and results_mobility.md in place, and this job then
+  # requires no diff. (Regenerating the 150 runs themselves stays a
+  # release-time check; this catches stale or edited statistics on push.)
+  mobility-outputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - run: pip install --require-hashes -r requirements.lock
+      - run: python replication/analyse_mobility.py
+      - run: git diff --exit-code -- replication/outputs_mobility
+
+  # Known-vulnerability audit of the locked dependencies.
+  # Dependabot (.github/dependabot.yml) proposes updates; regenerate
+  # requirements.lock when requirements.txt changes.
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit
+      # CVE-2026-137940 (pillow, transitive via the dashboards) has no fix
+      # version yet; ignore only that one ID and remove this when patched.
+      - run: pip-audit -r requirements.lock --require-hashes --ignore-vuln CVE-2026-137940
