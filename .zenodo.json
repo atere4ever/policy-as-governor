@@ -1,0 +1,52 @@
+{
+    "access_right": "open",
+    "contributors": [
+        {
+            "affiliation": "University of Bradford",
+            "name": "Eldabi, Tillal",
+            "type": "Supervisor"
+        },
+        {
+            "affiliation": "University of Bradford",
+            "name": "Mehmood, Irfan",
+            "type": "Supervisor"
+        }
+    ],
+    "creators": [
+        {
+            "affiliation": "University of Bradford",
+            "name": "Atere, Oluwashina"
+        }
+    ],
+    "description": "<p>Policy-as-Governor is a runtime governance architecture for interactive, human-on-the-loop policy experimentation in multi-agent simulations. Policy is externalised as an immutable per-tick <code>PolicyState</code> snapshot, separating intervention logic from agent and environment code. An operator can therefore change policy during a run without restarting the simulation or modifying the model, while retaining an auditable record of the policy in force at each step.</p><p>The software demonstrates the architecture in three synthetic, uncalibrated domains: Public Health, Economic Shock and Urban Mobility. The domain-agnostic Policy and Analytics layers use <code>LeverSpec</code> and <code>IndicatorSpec</code> definitions so that new domains can declare their levers and indicators without changing the shared core.</p><p>All domains are synthetic and uncalibrated. Outputs are for architecture demonstration and methods research, not forecasting or operational policy advice.</p><p>This Zenodo record archives a formal software release. The code and data companion to CW2026 paper 4484 is archived separately on Figshare at https://doi.org/10.6084/m9.figshare.35326270. The living repository is https://github.com/atere4ever/policy-as-governor.</p>",
+    "keywords": [
+        "runtime governance",
+        "human-on-the-loop",
+        "multi-agent systems",
+        "agent-based modelling",
+        "policy simulation",
+        "interactive simulation",
+        "decision support",
+        "reproducibility",
+        "public health simulation",
+        "economic shock simulation",
+        "urban mobility"
+    ],
+    "language": "eng",
+    "license": "mit",
+    "related_identifiers": [
+        {
+            "identifier": "https://doi.org/10.6084/m9.figshare.35326270",
+            "relation": "isRelatedTo",
+            "resource_type": "software"
+        },
+        {
+            "identifier": "https://github.com/atere4ever/policy-as-governor",
+            "relation": "isDerivedFrom",
+            "resource_type": "software"
+        }
+    ],
+    "title": "Policy-as-Governor",
+    "upload_type": "software",
+    "version": "2.1.1"
+}
