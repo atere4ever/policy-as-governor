@@ -4,7 +4,7 @@ fastapi>=0.110       # 0.162.0
 uvicorn>=0.29        # 0.54.0
 pydantic>=2.0        # 2.13.5   (v2 needed: range-checked override fields)
 requests>=2.31       # 2.34.2
-streamlit>=1.37      # 1.66.1   (st.fragment(run_every=...) needs 1.37+)
+streamlit>=1.68.0      # 1.66.1   (st.fragment(run_every=...) needs 1.37+)
 plotly>=5.18         # 7.1.0
 shiny>=1.10          # 1.10.1   (dashboard/shiny_app.py, the second dashboard client; DEC-047)
 matplotlib>=3.7      # 3.11.2   (the Shiny dashboard's curve)
